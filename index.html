@@ -1,0 +1,3539 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Finanças" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f172a'/%3E%3Crect x='12' y='12' width='104' height='104' rx='22' fill='%2314b8a6' fill-opacity='0.18' stroke='%2314b8a6' stroke-width='4'/%3E%3Ctext x='64' y='82' text-anchor='middle' font-family='Arial,sans-serif' font-size='56' font-weight='bold' fill='%2314b8a6'%3ER$%3C/text%3E%3C/svg%3E" />
+  <title>Gestão Financeira Modular — Atemporal</title>
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1a2336;
+      --surface-hover: #222e46;
+      --border: #26334d;
+      --border-strong: #374a6d;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --primary: #14b8a6;
+      --primary-hover: #0d9488;
+      --primary-soft: rgba(20, 184, 166, 0.16);
+      --accent: #f97316;
+      --accent-hover: #ea580c;
+      --blue: #3b82f6;
+      --blue-soft: rgba(59, 130, 246, 0.16);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.16);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.16);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+      --purple: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.16);
+      --header-bg: linear-gradient(135deg, #0f172a 0%, #11323b 60%, #0f2933 100%);
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      --radius: 12px;
+      --input-bg: #0d1526;
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-soft: rgba(15, 118, 110, 0.12);
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+      --blue: #2563eb;
+      --blue-soft: rgba(37, 99, 235, 0.12);
+      --success: #16a34a;
+      --success-soft: rgba(22, 163, 74, 0.12);
+      --warning: #d97706;
+      --warning-soft: rgba(217, 119, 6, 0.14);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.12);
+      --purple: #7c3aed;
+      --purple-soft: rgba(124, 58, 237, 0.12);
+      --header-bg: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
+      --shadow: 0 2px 12px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+      --input-bg: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 64px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      background: var(--header-bg);
+      color: #f8fafc;
+      padding: 20px 0 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand h1 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .month-picker {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 2px 4px;
+      gap: 2px;
+    }
+
+    .month-nav {
+      border: none;
+      background: transparent;
+      color: #f8fafc;
+      font-weight: 800;
+      padding: 5px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .month-nav:hover { background: rgba(255, 255, 255, 0.12); }
+
+    .month-picker input[type="month"] {
+      border: none;
+      background: transparent;
+      color: #f8fafc;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 5px 6px;
+      width: auto;
+      color-scheme: dark;
+    }
+
+    .month-picker input[type="month"]:focus { outline: none; box-shadow: none; }
+
+    /* Buttons */
+    .btn {
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn-primary { background: var(--primary); color: #042f2e; font-weight: 700; }
+    [data-theme="light"] .btn-primary { color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-accent { background: var(--accent); color: #ffffff; }
+    .btn-accent:hover { background: var(--accent-hover); }
+
+    .btn-outline { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+
+    .btn-ghost-hdr { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.18); color: #f8fafc; }
+    .btn-ghost-hdr:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: rgba(239, 68, 68, 0.25); }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.26); }
+
+    .btn-purple { background: var(--purple-soft); color: var(--purple); border-color: rgba(168, 85, 247, 0.3); }
+    .btn-purple:hover { background: rgba(168, 85, 247, 0.26); }
+
+    .btn-sm { padding: 5px 9px; font-size: 0.76rem; border-radius: 6px; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .kpi {
+      background: rgba(17, 24, 39, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      backdrop-filter: blur(6px);
+    }
+
+    [data-theme="light"] .kpi {
+      background: #ffffff;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .kpi.expense { border-left-color: var(--danger); }
+    .kpi.invest { border-left-color: var(--blue); }
+    .kpi.balance { border-left-color: var(--success); }
+    .kpi.balance.negative { border-left-color: var(--danger); }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+
+    .kpi-value {
+      font-size: 1.46rem;
+      font-weight: 800;
+      margin: 4px 0 2px;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-sub { font-size: 0.78rem; color: #94a3b8; }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 20px 0 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .tab-btn {
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-soft);
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .tab-btn:hover { background: var(--surface-hover); color: var(--text); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #042f2e;
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+    [data-theme="light"] .tab-btn.active { color: #ffffff; }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* Layout & Cards */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1.38fr; gap: 18px; align-items: start; }
+    .grid-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+    @media (max-width: 920px) {
+      .grid-2, .grid-equal, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card h2 { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+    .card h3 { font-size: 0.94rem; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .card .desc { font-size: 0.82rem; color: var(--muted); }
+
+    /* Smart Quick Bar */
+    .quick-bar {
+      background: var(--surface);
+      border: 1px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 0 0 1px var(--primary-soft), var(--shadow);
+    }
+
+    .quick-bar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .quick-bar-row input { flex: 1; min-width: 220px; }
+
+    .quick-preview {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.83rem;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Forms */
+    .form-group { margin-bottom: 11px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    @media (max-width: 580px) { .form-row, .form-row-3 { grid-template-columns: 1fr; } }
+
+    label {
+      display: block;
+      font-size: 0.79rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text-soft);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    input[type="month"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.87rem;
+      background: var(--input-bg);
+      color: var(--text);
+      transition: 0.15s;
+    }
+
+    [data-theme="dark"] input[type="date"],
+    [data-theme="dark"] input[type="month"] {
+      color-scheme: dark;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    textarea { resize: vertical; min-height: 90px; }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      cursor: pointer;
+      margin: 8px 0;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+    }
+
+    .type-toggle {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 13px;
+    }
+
+    .type-toggle button {
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--text-soft);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .type-toggle button.active.t-desp { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .type-toggle button.active.t-rec { background: var(--success); color: #052e16; border-color: var(--success); }
+    .type-toggle button.active.t-inv { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    /* Quality Boxes */
+    .quality-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+    @media (max-width: 520px) { .quality-grid { grid-template-columns: 1fr; } }
+
+    .q-box { padding: 12px; border-radius: 10px; text-align: center; border: 1px solid transparent; }
+    .q-box.nec { background: var(--success-soft); border-color: rgba(34, 197, 94, 0.25); color: var(--success); }
+    .q-box.sup { background: var(--warning-soft); border-color: rgba(245, 158, 11, 0.25); color: var(--warning); }
+    .q-box.des { background: var(--danger-soft); border-color: rgba(239, 68, 68, 0.25); color: var(--danger); }
+    .q-box span { display: block; font-size: 0.71rem; font-weight: 700; text-transform: uppercase; opacity: 0.9; }
+    .q-box strong { display: block; font-size: 1.05rem; font-weight: 800; margin-top: 2px; color: var(--text); }
+    .q-box small { font-size: 0.76rem; font-weight: 700; }
+
+    .stacked-bar {
+      display: flex;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+      margin-bottom: 12px;
+    }
+
+    /* Badges & Tables */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .b-nec { background: var(--success-soft); color: var(--success); }
+    .b-sup { background: var(--warning-soft); color: var(--warning); }
+    .b-des { background: var(--danger-soft); color: var(--danger); }
+    .b-met { background: var(--blue-soft); color: var(--blue); }
+    .b-pur { background: var(--purple-soft); color: var(--purple); }
+    .b-gray { background: var(--surface-2); color: var(--text-soft); border: 1px solid var(--border); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { color: var(--muted); font-weight: 700; font-size: 0.73rem; text-transform: uppercase; }
+    tbody tr:hover { background: var(--surface-hover); }
+    .text-right { text-align: right; }
+
+    .val-pos { color: var(--success); font-weight: 700; }
+    .val-neg { color: var(--danger); font-weight: 700; }
+    .val-inv { color: var(--blue); font-weight: 700; }
+
+    /* Filters */
+    .filters-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+    .filters-bar input { flex: 1; min-width: 170px; }
+    .filters-bar select { width: auto; min-width: 135px; }
+
+    /* Progress & Radar */
+    .progress-wrap { background: var(--surface-2); height: 10px; border-radius: 999px; overflow: hidden; margin: 8px 0; }
+    .progress-bar { height: 100%; background: var(--primary); transition: width 0.25s ease; }
+    .progress-bar.warn { background: var(--warning); }
+    .progress-bar.danger { background: var(--danger); }
+    .progress-bar.success { background: var(--success); }
+
+    .radar-row { margin-bottom: 11px; }
+    .radar-label { display: flex; justify-content: space-between; font-size: 0.81rem; font-weight: 600; margin-bottom: 4px; }
+    .radar-track { position: relative; height: 17px; background: var(--surface-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .radar-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+    .radar-limit-marker { position: absolute; top: 0; bottom: 0; width: 2px; background: #f8fafc; z-index: 2; }
+    [data-theme="light"] .radar-limit-marker { background: #0f172a; }
+
+    /* Subcards */
+    .item-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: var(--surface-2);
+    }
+
+    .item-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .item-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+    .stat-mini {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .stat-mini span { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .stat-mini strong { font-size: 1.15rem; font-weight: 800; display: block; margin-top: 3px; }
+
+    /* Alerts */
+    .alert {
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+      border-left: 4px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--text);
+    }
+    .alert.warn { background: var(--warning-soft); border-left-color: var(--warning); }
+    .alert.danger { background: var(--danger-soft); border-left-color: var(--danger); }
+    .alert.success { background: var(--success-soft); border-left-color: var(--success); }
+    .alert.purple { background: var(--purple-soft); border-left-color: var(--purple); }
+
+    /* Slices & Pills */
+    .slice-item { display: grid; grid-template-columns: 1.4fr 1.2fr 88px auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+    @media (max-width: 640px) { .slice-item { grid-template-columns: 1fr 1fr; } }
+
+    .pill-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      font-size: 0.79rem; font-weight: 600;
+    }
+    .pill button { border: none; background: transparent; color: var(--danger); font-weight: 800; cursor: pointer; }
+
+    .empty-state {
+      text-align: center; padding: 26px 14px; color: var(--muted); font-size: 0.85rem;
+      border: 1px dashed var(--border-strong); border-radius: 10px; background: var(--surface-2);
+    }
+
+    .sim-box {
+      padding: 15px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); margin-top: 12px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      max-width: 540px; width: 100%; padding: 20px; box-shadow: 0 24px 48px rgba(0,0,0,0.45);
+      max-height: 92vh; overflow-y: auto;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: #14b8a6; color: #042f2e;
+      padding: 11px 16px; border-radius: 10px; font-size: 0.84rem; font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.35); opacity: 0; transform: translateY(12px);
+      pointer-events: none; transition: 0.25s ease; z-index: 1200;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    hr.sep { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+
+    /* Mobile App Bottom Navigation */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 6px 4px calc(8px + env(safe-area-inset-bottom, 0px));
+      z-index: 950;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.28);
+    }
+    .mobile-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 2px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .mobile-nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.66rem;
+      font-weight: 600;
+      padding: 6px 2px;
+      border-radius: 8px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .mobile-nav-btn .m-ico { font-size: 1.12rem; line-height: 1; }
+    .mobile-nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      }
+      header {
+        padding: calc(14px + env(safe-area-inset-top, 0px)) 0 16px;
+      }
+      .brand h1 { font-size: 1.15rem; }
+      .brand p { font-size: 0.76rem; }
+      .toolbar { width: 100%; gap: 6px; }
+      .toolbar .btn { padding: 7px 10px; font-size: 0.76rem; }
+      .kpi-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .kpi { padding: 10px 11px; }
+      .kpi-label { font-size: 0.65rem; }
+      .kpi-value { font-size: 1.12rem; }
+      .kpi-sub { font-size: 0.7rem; }
+      .tabs { display: none; }
+      .mobile-nav { display: block; }
+      .card { padding: 14px; margin-bottom: 14px; }
+      input[type="text"],
+      input[type="number"],
+      input[type="date"],
+      input[type="month"],
+      select,
+      textarea {
+        font-size: 16px; /* Prevents iOS Safari auto-zoom */
+        padding: 10px 11px;
+      }
+      .btn { min-height: 40px; }
+      .btn-sm { min-height: 32px; }
+      .toast {
+        bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+        left: 16px;
+        right: 16px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-top">
+      <div class="brand">
+        <h1 id="appTitle">Gestão Financeira Modular</h1>
+        <p id="appSubtitle">Atemporal • 100% Parametrizável • Dados locais + Backup JSON v2</p>
+      </div>
+      <div class="toolbar">
+        <div class="month-picker">
+          <button type="button" class="month-nav" title="Mês anterior" onclick="shiftMonth(-1)">&#9664;</button>
+          <input type="month" id="refMonth" />
+          <button type="button" class="month-nav" title="Próximo mês" onclick="shiftMonth(1)">&#9654;</button>
+        </div>
+        <button type="button" class="btn btn-ghost-hdr" id="themeToggleBtn" onclick="toggleTheme()">Tema: Escuro</button>
+        <button type="button" class="btn btn-ghost-hdr" onclick="exportCSV()">CSV</button>
+        <label class="btn btn-ghost-hdr" style="margin:0; cursor:pointer;">
+          Imp. CSV
+          <input type="file" accept=".csv,text/csv" style="display:none" onchange="importCSV(event)" />
+        </label>
+        <button type="button" class="btn btn-primary" onclick="exportJSON()">Backup JSON</button>
+        <label class="btn btn-ghost-hdr" style="margin:0; cursor:pointer;">
+          Importar JSON
+          <input type="file" accept=".json,application/json" style="display:none" onchange="importJSON(event)" />
+        </label>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Receitas do Mês</div>
+        <div class="kpi-value" id="kpiReceitas">R$ 0,00</div>
+        <div class="kpi-sub" id="kpiReceitasSub">Base de referência: R$ 0,00</div>
+      </div>
+      <div class="kpi expense">
+        <div class="kpi-label">Despesas &amp; Parcelas</div>
+        <div class="kpi-value" id="kpiDespesas">R$ 0,00</div>
+        <div class="kpi-sub" id="kpiDespesasSub">0% da receita</div>
+      </div>
+      <div class="kpi invest">
+        <div class="kpi-label">Pague-se Primeiro (Metas)</div>
+        <div class="kpi-value" id="kpiInvest">R$ 0,00</div>
+        <div class="kpi-sub" id="kpiInvestSub">Meta sugerida: R$ 0,00</div>
+      </div>
+      <div class="kpi balance" id="kpiSaldoCard">
+        <div class="kpi-label">Saldo Livre Real</div>
+        <div class="kpi-value" id="kpiSaldo">R$ 0,00</div>
+        <div class="kpi-sub" id="kpiSaldoSub">Receitas − Despesas − Investimentos</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <nav class="tabs" id="mainTabs">
+    <button type="button" class="tab-btn active" data-tab="tab-1" onclick="switchTab('tab-1', this)">1. Painel &amp; Livro-Caixa</button>
+    <button type="button" class="tab-btn" data-tab="tab-2" onclick="switchTab('tab-2', this)">2. Crédito, Cartões &amp; Radar</button>
+    <button type="button" class="tab-btn" data-tab="tab-3" onclick="switchTab('tab-3', this)">3. Metas (CPA) &amp; Fatiador</button>
+    <button type="button" class="tab-btn" data-tab="tab-4" onclick="switchTab('tab-4', this)">4. Patrimônio &amp; Proteção</button>
+    <button type="button" class="tab-btn" data-tab="tab-5" onclick="switchTab('tab-5', this)">5. Simuladores &amp; Casal</button>
+    <button type="button" class="tab-btn" data-tab="tab-6" onclick="switchTab('tab-6', this)">6. Ideias, IA &amp; Config</button>
+  </nav>
+
+  <!-- ==================== ABA 1: PAINEL & LIVRO-CAIXA ==================== -->
+  <section id="tab-1" class="tab-content active">
+    <div id="onboardingBanner" class="alert" style="display:none;">
+      <strong>App limpo e pronto para os próximos anos!</strong> Importe um arquivo <strong>.json</strong> pelo topo ou configure seus parâmetros livres na aba <strong>6. Ideias, IA &amp; Config</strong> (onde também há um Exemplo Didático para teste).
+    </div>
+
+    <!-- Barra de Entrada Rápida Offline -->
+    <div class="quick-bar">
+      <div class="quick-bar-row">
+        <input type="text" id="quickInput" placeholder="Entrada rápida em texto livre: ex. 'gastei 62 onibus dinheiro hoje' | 'anuidade 837,20 12x credito' | 'recebi 1500 bonus fatiar'" oninput="parseQuickInput()" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmQuickInput();}" />
+        <button type="button" class="btn btn-primary" onclick="confirmQuickInput()">Lançar Rápido</button>
+      </div>
+      <div class="quick-preview" id="quickPreview"></div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Formulário Completo -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Registrar Movimentação</h2>
+            <p class="desc">Padrão CSV: Data;Tipo;Descricao;Categoria;Pagamento;Classificacao;Parcela;Valor_BRL</p>
+          </div>
+        </div>
+
+        <div class="type-toggle">
+          <button type="button" id="btnTypeDespesa" class="active t-desp" onclick="setTxType('Despesa')">Despesa</button>
+          <button type="button" id="btnTypeReceita" class="t-rec" onclick="setTxType('Receita')">Receita</button>
+          <button type="button" id="btnTypeInvest" class="t-inv" onclick="setTxType('Investimento')">Investimento</button>
+        </div>
+
+        <form id="txForm" onsubmit="addTransaction(event)">
+          <div class="form-group">
+            <label for="txDesc">Descrição</label>
+            <input type="text" id="txDesc" required placeholder="Ex.: Supermercado, Salário, Aporte Meta..." />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="txVal">Valor (R$)</label>
+              <input type="number" id="txVal" step="0.01" min="0.01" required placeholder="0,00" />
+            </div>
+            <div class="form-group">
+              <label for="txDate">Data da Compra / Movimento</label>
+              <input type="date" id="txDate" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="txCat">Categoria</label>
+              <select id="txCat" required></select>
+            </div>
+            <div class="form-group">
+              <label for="txPay">Forma de Pagamento</label>
+              <select id="txPay" required onchange="toggleCardSelect()">
+                <option value="Pix/Débito">Pix/Débito</option>
+                <option value="Dinheiro">Dinheiro</option>
+                <option value="Crédito à vista">Crédito à vista</option>
+                <option value="Crédito parcelado">Crédito parcelado</option>
+                <option value="Aplicação/Caixinha">Aplicação/Caixinha</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" id="txCardWrap" style="display:none;">
+            <label for="txCardId">Cartão de Crédito (calcula ciclo de fechamento/vencimento)</label>
+            <select id="txCardId"></select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="txClass">Classificação Comportamental</label>
+              <select id="txClass" required>
+                <option value="necessario">Necessário</option>
+                <option value="superfluo">Supérfluo</option>
+                <option value="desperdicio">Desperdício</option>
+                <option value="meta">Meta / Pague-se Primeiro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="txInst">Nº de Parcelas (1 a 60)</label>
+              <input type="number" id="txInst" min="1" max="60" value="1" oninput="toggleInstallmentMode()" />
+            </div>
+          </div>
+
+          <div class="form-group" id="instModeWrap" style="display:none;">
+            <label for="txInstMode">O valor informado corresponde a:</label>
+            <select id="txInstMode">
+              <option value="total">Valor TOTAL da compra (dividir pelas parcelas)</option>
+              <option value="each">Valor de CADA parcela mensal</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="linkGoalWrap" style="display:none;">
+            <label for="txGoalId">Vincular aporte a uma Meta (opcional)</label>
+            <select id="txGoalId"></select>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%; padding:10px;">+ Registrar Lançamento</button>
+        </form>
+      </div>
+
+      <!-- Qualidade dos Gastos + Extrato -->
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Qualidade dos Gastos no Mês</h2>
+              <p class="desc">Equilíbrio entre Necessário, Supérfluo e Desperdício.</p>
+            </div>
+            <span class="badge b-gray" id="budgetCapBadge">Teto livre: R$ 0,00</span>
+          </div>
+
+          <div class="quality-grid">
+            <div class="q-box nec">
+              <span>Necessário</span>
+              <strong id="qNecVal">R$ 0,00</strong>
+              <small id="qNecPct">0%</small>
+            </div>
+            <div class="q-box sup">
+              <span>Supérfluo</span>
+              <strong id="qSupVal">R$ 0,00</strong>
+              <small id="qSupPct">0%</small>
+            </div>
+            <div class="q-box des">
+              <span>Desperdício</span>
+              <strong id="qDesVal">R$ 0,00</strong>
+              <small id="qDesPct">0%</small>
+            </div>
+          </div>
+
+          <div class="stacked-bar" id="qualityBar">
+            <div style="width:0%; background:var(--success);"></div>
+            <div style="width:0%; background:var(--warning);"></div>
+            <div style="width:0%; background:var(--danger);"></div>
+          </div>
+
+          <div id="categorySummaryWrap"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Extrato do Mês</h2>
+              <p class="desc" id="extractSubtitle">Lançamentos do período selecionado.</p>
+            </div>
+          </div>
+
+          <div class="filters-bar">
+            <input type="text" id="filterSearch" placeholder="Buscar descrição, categoria ou cartão..." oninput="renderTransactions()" />
+            <select id="filterType" onchange="renderTransactions()">
+              <option value="ALL">Todos tipos</option>
+              <option value="Receita">Receitas</option>
+              <option value="Despesa">Despesas</option>
+              <option value="Investimento">Investimentos</option>
+            </select>
+            <select id="filterClass" onchange="renderTransactions()">
+              <option value="ALL">Todas classif.</option>
+              <option value="necessario">Necessário</option>
+              <option value="superfluo">Supérfluo</option>
+              <option value="desperdicio">Desperdício</option>
+              <option value="meta">Meta</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Descrição / Categoria</th>
+                  <th>Pagamento</th>
+                  <th>Classif.</th>
+                  <th>Parc.</th>
+                  <th class="text-right">Valor</th>
+                  <th class="text-right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="txTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABA 2: CRÉDITO, CARTÕES & RADAR ==================== -->
+  <section id="tab-2" class="tab-content">
+    <div class="grid-2">
+      <!-- Cadastro de Cartões -->
+      <div class="card">
+        <h2 id="cardFormTitle">Cadastrar Cartão de Crédito</h2>
+        <p class="desc">Informe nome, dia de fechamento, vencimento e limite para agrupar faturas automaticamente.</p>
+        <form id="creditCardForm" onsubmit="saveCreditCard(event)">
+          <input type="hidden" id="ccEditId" />
+          <div class="form-group">
+            <label for="ccName">Nome do Cartão / Banco</label>
+            <input type="text" id="ccName" required placeholder="Ex.: Nubank, Itaú Click, Inter..." />
+          </div>
+          <div class="form-row-3">
+            <div class="form-group">
+              <label for="ccCloseDay">Dia Fechamento</label>
+              <input type="number" id="ccCloseDay" min="1" max="31" required placeholder="Ex.: 4" />
+            </div>
+            <div class="form-group">
+              <label for="ccDueDay">Dia Vencimento</label>
+              <input type="number" id="ccDueDay" min="1" max="31" required placeholder="Ex.: 11" />
+            </div>
+            <div class="form-group">
+              <label for="ccLimit">Limite Total (R$)</label>
+              <input type="number" id="ccLimit" step="0.01" min="0" placeholder="0,00" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="ccNote">Observação / Bandeira / Benefício (opcional)</label>
+            <input type="text" id="ccNote" placeholder="Ex.: Sem anuidade, cashback 1%..." />
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="submit" class="btn btn-primary" style="flex:1;" id="ccSubmitBtn">Salvar Cartão</button>
+            <button type="button" class="btn btn-outline" id="ccCancelBtn" style="display:none;" onclick="cancelCardEdit()">Cancelar</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Faturas do Mês Selecionado -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Faturas por Cartão (<span id="ccMonthLabel"></span>)</h2>
+            <p class="desc">Compras feitas a partir do dia de fechamento entram automaticamente na fatura do mês seguinte.</p>
+          </div>
+          <span class="badge b-des" id="ccTotalMonthBadge">Total faturas: R$ 0,00</span>
+        </div>
+        <div id="creditCardsListWrap"></div>
+      </div>
+    </div>
+
+    <!-- Radar de Parcelas 12 Meses -->
+    <div class="grid-3" style="margin-bottom:16px;">
+      <div class="stat-mini">
+        <span>Total Parcelado (12 Meses)</span>
+        <strong id="radarTotal12m">R$ 0,00</strong>
+      </div>
+      <div class="stat-mini">
+        <span>Mês de Pico</span>
+        <strong id="radarPeakMonth">—</strong>
+      </div>
+      <div class="stat-mini">
+        <span>Teto Saudável Configurado</span>
+        <strong id="radarLimitDisplay">R$ 0,00</strong>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>Radar de Parcelas Futuras (Próximos 12 Meses)</h2>
+          <p class="desc">Projeção das compras parceladas (> 1x ou Crédito parcelado) comparada ao seu teto saudável.</p>
+        </div>
+      </div>
+      <div id="radarAlertWrap"></div>
+      <div id="radarBarsWrap"></div>
+    </div>
+
+    <div class="card">
+      <h2>Séries Parceladas Ativas (12 Meses)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Descrição</th>
+              <th>Categoria / Cartão</th>
+              <th>Parcelas (12m)</th>
+              <th>Intervalo</th>
+              <th class="text-right">Parcela</th>
+              <th class="text-right">Total Restante (12m)</th>
+            </tr>
+          </thead>
+          <tbody id="radarSeriesBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABA 3: METAS (CPA) & FATIADOR ==================== -->
+  <section id="tab-3" class="tab-content">
+    <div class="grid-2">
+      <div>
+        <!-- Fatiador -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Fatiador de Renda Variável / Bônus</h2>
+              <p class="desc">Digite qualquer valor extra e o sistema gera os aportes automaticamente.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('tab-6')">Editar Fatias</button>
+          </div>
+          <div id="slicerValidationAlert"></div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="slicerAmount">Valor Extra Recebido (R$)</label>
+              <input type="number" id="slicerAmount" step="0.01" min="0" placeholder="0,00" oninput="renderSlicerPreview()" />
+            </div>
+            <div class="form-group">
+              <label for="slicerDate">Data</label>
+              <input type="date" id="slicerDate" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="slicerLabel">Descrição / Origem</label>
+            <input type="text" id="slicerLabel" placeholder="Ex.: Pró-labore variável, Bônus, Comissão..." />
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="slicerCreateIncome" checked />
+            Lançar também a Receita no Livro-Caixa
+          </label>
+          <div id="slicerPreviewList" style="margin:10px 0;"></div>
+          <button type="button" class="btn btn-primary" style="width:100%;" onclick="applySlicer()">Gerar Lançamentos do Fatiador</button>
+        </div>
+
+        <!-- Cadastro de Metas -->
+        <div class="card">
+          <h2 id="goalFormTitle">Nova Meta (Método CPA / SMART)</h2>
+          <p class="desc">Carimbe o objetivo, defina prazo, valor alvo e ativo.</p>
+          <form id="goalForm" onsubmit="saveGoal(event)">
+            <input type="hidden" id="goalEditId" />
+            <div class="form-group">
+              <label for="goalName">Carimbo / Nome da Meta</label>
+              <input type="text" id="goalName" required placeholder="Ex.: Reserva de Emergência, Veículo, Viagem..." />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="goalAsset">Instituição / Ativo</label>
+                <input type="text" id="goalAsset" placeholder="Ex.: Tesouro Selic, CDB 100% CDI, LCI..." />
+              </div>
+              <div class="form-group">
+                <label for="goalMonths">Prazo (meses)</label>
+                <input type="number" id="goalMonths" min="1" max="600" value="12" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="goalTarget">Valor Alvo Total (R$)</label>
+                <input type="number" id="goalTarget" step="0.01" min="0.01" required placeholder="0,00" />
+              </div>
+              <div class="form-group">
+                <label for="goalSaved">Saldo Já Guardado (R$)</label>
+                <input type="number" id="goalSaved" step="0.01" min="0" value="0" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="goalNote">Submeta / Marco Intermediário / Observação</label>
+              <input type="text" id="goalNote" placeholder="Ex.: Comemorar a cada R$ 10.000 acumulados..." />
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="goalDailyLiquidity" checked />
+              Ativo em liquidez diária (monitorar Escada de Rentabilidade)
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="goalShared" />
+              Meta Compartilhada (aplicar proporção configurada do casal)
+            </label>
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <button type="submit" class="btn btn-primary" style="flex:1;" id="goalSubmitBtn">Salvar Meta</button>
+              <button type="button" class="btn btn-outline" id="goalCancelEditBtn" style="display:none;" onclick="cancelGoalEdit()">Cancelar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Lista de Metas -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Metas Carimbadas &amp; Progresso</h2>
+            <p class="desc">Acompanhamento do saldo acumulado, aporte sugerido e Escada de Rentabilidade.</p>
+          </div>
+          <span class="badge b-met" id="goalsTotalBadge">Total guardado: R$ 0,00</span>
+        </div>
+        <div id="ladderAlertsWrap"></div>
+        <div id="goalsListWrap"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABA 4: PATRIMÔNIO, INVESTIMENTOS & PROTEÇÃO ==================== -->
+  <section id="tab-4" class="tab-content">
+    <div class="grid-4" style="margin-bottom:16px;">
+      <div class="stat-mini">
+        <span>Patrimônio Total Cadastrado</span>
+        <strong id="patTotalVal">R$ 0,00</strong>
+      </div>
+      <div class="stat-mini">
+        <span>Em Liquidez Diária</span>
+        <strong id="patLiquidVal">R$ 0,00</strong>
+      </div>
+      <div class="stat-mini">
+        <span>Médio / Longo Prazo</span>
+        <strong id="patLongVal">R$ 0,00</strong>
+      </div>
+      <div class="stat-mini">
+        <span>Cobertura de Emergência</span>
+        <strong id="patEmergencyMonths">—</strong>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Cadastro de Contas / Ativos -->
+      <div>
+        <div class="card">
+          <h2 id="accFormTitle">Cadastrar Conta / Investimento</h2>
+          <p class="desc">Registre seus saldos por banco, corretora, caixinha ou dinheiro físico.</p>
+          <form id="accountForm" onsubmit="saveAccount(event)">
+            <input type="hidden" id="accEditId" />
+            <div class="form-group">
+              <label for="accName">Nome da Conta / Aplicação</label>
+              <input type="text" id="accName" required placeholder="Ex.: CDB Liquidez Diária, Caixinha Viagem, Dinheiro..." />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="accInst">Instituição / Local</label>
+                <input type="text" id="accInst" required placeholder="Ex.: Itaú, Nubank, Corretora, Carteira..." />
+              </div>
+              <div class="form-group">
+                <label for="accClass">Classe do Ativo</label>
+                <select id="accClass" required>
+                  <option value="Conta Corrente">Conta Corrente</option>
+                  <option value="Dinheiro Físico">Dinheiro Físico</option>
+                  <option value="Poupança">Poupança</option>
+                  <option value="CDB / Caixinha (Liquidez Diária)">CDB / Caixinha (Liquidez Diária)</option>
+                  <option value="Tesouro Selic">Tesouro Selic</option>
+                  <option value="LCI / LCA (Isento IR)">LCI / LCA (Isento IR)</option>
+                  <option value="Tesouro IPCA+ / RendA+">Tesouro IPCA+ / RendA+</option>
+                  <option value="Tesouro Prefixado">Tesouro Prefixado</option>
+                  <option value="Renda Variável / FIIs">Renda Variável / FIIs</option>
+                  <option value="A Receber / Outros">A Receber / Outros</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="accBalance">Saldo Atual (R$)</label>
+                <input type="number" id="accBalance" step="0.01" required placeholder="0,00" />
+              </div>
+              <div class="form-group">
+                <label for="accLiquidity">Liquidez</label>
+                <select id="accLiquidity">
+                  <option value="diaria">Liquidez Diária (D+0 / D+1)</option>
+                  <option value="prazo">Médio / Longo Prazo (Carência / Vencimento)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="accNote">Rentabilidade / Aniversário / Observação</label>
+              <input type="text" id="accNote" placeholder="Ex.: 100% CDI, Aniversário dia 28, Venc. 2029..." />
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="accIsEmergency" />
+              Compõe minha Reserva de Emergência
+            </label>
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <button type="submit" class="btn btn-primary" style="flex:1;" id="accSubmitBtn">Salvar Conta / Ativo</button>
+              <button type="button" class="btn btn-outline" id="accCancelBtn" style="display:none;" onclick="cancelAccountEdit()">Cancelar</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Proteção &amp; Reserva de Emergência</h2>
+          <p class="desc">Defina seu custo mensal essencial alvo e quantos meses deseja proteger.</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cfgEssentialCost">Custo Essencial Mensal (R$)</label>
+              <input type="number" id="cfgEssentialCost" step="0.01" min="0" placeholder="0,00" oninput="saveProtectionConfig()" />
+            </div>
+            <div class="form-group">
+              <label for="cfgEmergencyTargetMonths">Meta de Cobertura (meses)</label>
+              <input type="number" id="cfgEmergencyTargetMonths" min="1" max="36" value="6" oninput="saveProtectionConfig()" />
+            </div>
+          </div>
+          <div id="emergencyProgressWrap"></div>
+        </div>
+      </div>
+
+      <!-- Consolidado -->
+      <div>
+        <div class="card">
+          <h2>Distribuição por Instituição &amp; Classe</h2>
+          <p class="desc">Visão consolidada do seu patrimônio cadastrado.</p>
+          <div id="patBreakdownWrap"></div>
+        </div>
+
+        <div class="card">
+          <h2>Lista de Contas &amp; Aplicações</h2>
+          <div id="accountsListWrap"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABA 5: SIMULADORES & CASAL ==================== -->
+  <section id="tab-5" class="tab-content">
+    <div class="grid-equal">
+      <!-- Simulador 1: À Vista vs Parcelado -->
+      <div class="card">
+        <h2>Simulador 1: À Vista com Desconto vs. Parcelado</h2>
+        <p class="desc">Compare matematicamente desconto imediato contra parcelar deixando o valor rendendo juros compostos líquidos.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="simFullPrice">Preço Cheio (R$)</label>
+            <input type="number" id="simFullPrice" step="0.01" min="0" placeholder="1000,00" oninput="syncInstallmentTotal(); runCashVsCredit();" />
+          </div>
+          <div class="form-group">
+            <label for="simDiscount">Desconto à Vista (%)</label>
+            <input type="number" id="simDiscount" step="0.1" min="0" max="99" placeholder="5" oninput="runCashVsCredit()" />
+          </div>
+        </div>
+        <div class="form-row-3">
+          <div class="form-group">
+            <label for="simInstallments">Nº Parcelas</label>
+            <input type="number" id="simInstallments" min="1" max="120" value="10" oninput="runCashVsCredit()" />
+          </div>
+          <div class="form-group">
+            <label for="simTotalCredit">Total a Prazo (R$)</label>
+            <input type="number" id="simTotalCredit" step="0.01" min="0" placeholder="1000,00" oninput="runCashVsCredit()" />
+          </div>
+          <div class="form-group">
+            <label for="simRate">Taxa Líquida (% a.m.)</label>
+            <input type="number" id="simRate" step="0.01" min="0" value="0.85" oninput="runCashVsCredit()" />
+          </div>
+        </div>
+        <div class="sim-box" id="simCashResult">Preencha o Preço Cheio para ver o resultado.</div>
+      </div>
+
+      <!-- Simulador 2: Poupar vs Consórcio vs Financiamento + Inflação -->
+      <div class="card">
+        <h2>Simulador 2: Poupar vs. Consórcio vs. Financiamento</h2>
+        <p class="desc">Simule grandes objetivos (veículo, imóvel, evento) considerando inflação (IPCA/INCC), taxa de administração e juros.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="sim2Price">Valor Atual do Bem / Meta (R$)</label>
+            <input type="number" id="sim2Price" step="100" min="0" placeholder="50000" oninput="runBigGoalSim()" />
+          </div>
+          <div class="form-group">
+            <label for="sim2Months">Prazo (meses)</label>
+            <input type="number" id="sim2Months" min="1" max="420" value="48" oninput="runBigGoalSim()" />
+          </div>
+        </div>
+        <div class="form-row-3">
+          <div class="form-group">
+            <label for="sim2Infl">Inflação (% a.a.)</label>
+            <input type="number" id="sim2Infl" step="0.1" min="0" value="4.5" oninput="runBigGoalSim()" />
+          </div>
+          <div class="form-group">
+            <label for="sim2InvRate">Rend. Líq. (% a.m.)</label>
+            <input type="number" id="sim2InvRate" step="0.05" min="0" value="0.80" oninput="runBigGoalSim()" />
+          </div>
+          <div class="form-group">
+            <label for="sim2ConsAdm">Taxa Adm. Consórcio (%)</label>
+            <input type="number" id="sim2ConsAdm" step="0.5" min="0" value="16" oninput="runBigGoalSim()" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="sim2FinRate">Juros do Financiamento (% a.m. — CET)</label>
+          <input type="number" id="sim2FinRate" step="0.05" min="0" value="1.5" oninput="runBigGoalSim()" />
+        </div>
+        <div class="sim-box" id="sim2Result">Informe o Valor Atual do Bem para comparar os 3 cenários.</div>
+      </div>
+    </div>
+
+    <!-- Espaço do Casal -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>Espaço do Casal — Divisão Proporcional Equitativa</h2>
+          <p class="desc" id="splitSummaryText">Configure o modo Casal na aba 6 para ativar a divisão proporcional.</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('tab-6')">Ajustar Rendas / %</button>
+      </div>
+      <div class="grid-equal">
+        <div>
+          <div class="form-group">
+            <label for="splitCalcAmount">Simular uma Despesa ou Meta Compartilhada (R$)</label>
+            <input type="number" id="splitCalcAmount" step="0.01" min="0" placeholder="0,00" oninput="renderSplitCalculator()" />
+          </div>
+          <div id="splitCalcResult"></div>
+        </div>
+        <div>
+          <h3>Metas Marcadas como Compartilhadas</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Meta</th>
+                  <th class="text-right">Alvo Total</th>
+                  <th class="text-right" id="thSplitP1">Pessoa 1</th>
+                  <th class="text-right" id="thSplitP2">Pessoa 2</th>
+                </tr>
+              </thead>
+              <tbody id="sharedGoalsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABA 6: IDEIAS, PONTE IA & CONFIGURAÇÕES ==================== -->
+  <section id="tab-6" class="tab-content">
+    <div class="grid-equal">
+      <!-- Bloco de Ideias e Regras Pessoais -->
+      <div class="card">
+        <h2>Caderno de Ideias, Aprendizados &amp; Planos Futuros</h2>
+        <p class="desc">Espaço livre que evolui com você. Qualquer ideia pode virar Meta ou Lançamento em 1 clique.</p>
+        <form onsubmit="addIdea(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ideaTitle">Título / Ideia / Regra</label>
+              <input type="text" id="ideaTitle" required placeholder="Ex.: Estudar consórcio imobiliário, Trocar assinatura..." />
+            </div>
+            <div class="form-group">
+              <label for="ideaTag">Tipo</label>
+              <select id="ideaTag">
+                <option value="Plano">Plano / Ação</option>
+                <option value="Estudo">Aprendizado / Regra</option>
+                <option value="Ideia App">Melhoria p/ App</option>
+                <option value="Meta Futura">Meta Futura</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="ideaText">Detalhes (opcional)</label>
+            <textarea id="ideaText" style="min-height:60px;" placeholder="Anote critérios, valores estimados, prazos ou ideias para futuras versões..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">+ Salvar no Caderno</button>
+        </form>
+        <hr class="sep" />
+        <div id="ideasListWrap"></div>
+      </div>
+
+      <!-- Ponte Direta com IA -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Ponte com IA (Leitura &amp; Cadastro Automático)</h2>
+            <p class="desc">Envie seu retrato atual para o Gemini/Claude analisar ou cole um bloco JSON da IA para cadastrar tudo automaticamente.</p>
+          </div>
+        </div>
+
+        <div class="alert purple">
+          <strong>Como usar:</strong> Clique em <em>Copiar Contexto para IA</em>, cole no chat (Gemini/Claude) e peça análises ou novos lançamentos/metas. Depois cole o bloco JSON que a IA devolver no campo abaixo e clique em <em>Aplicar Ações da IA</em>.
+        </div>
+
+        <button type="button" class="btn btn-purple" style="width:100%; margin-bottom:14px;" onclick="copyContextForAI()">Copiar Contexto Atual + Prompt para IA</button>
+
+        <div class="form-group">
+          <label for="aiActionInput">Colar Bloco JSON de Ações da IA</label>
+          <textarea id="aiActionInput" placeholder='Ex.: {"transactions":[{"date":"2027-01-10","type":"Despesa","desc":"Café","cat":"Alimentação / Mercado","pay":"Pix/Débito","cls":"superfluo","val":18.5}],"goals":[],"ideas":[]}'></textarea>
+        </div>
+        <button type="button" class="btn btn-primary" style="width:100%;" onclick="applyAIActions()">Ler e Cadastrar Automaticamente</button>
+      </div>
+    </div>
+
+    <!-- Parâmetros Gerais -->
+    <div class="grid-equal">
+      <div class="card">
+        <h2>Parâmetros de Renda, Poupança &amp; Limites</h2>
+        <p class="desc">Editáveis a qualquer momento, sem valores travados no código.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cfgBaseIncome">Receita Base Padrão Mensal (R$)</label>
+            <input type="number" id="cfgBaseIncome" step="0.01" min="0" oninput="saveConfigFromInputs()" />
+          </div>
+          <div class="form-group">
+            <label for="cfgMonthIncomeOverride">Receita Base Só de <span id="cfgMonthLabel"></span> (opcional)</label>
+            <input type="number" id="cfgMonthIncomeOverride" step="0.01" min="0" placeholder="Usa padrão se vazio" oninput="saveMonthIncomeOverride()" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cfgSavingsPct">Meta de Poupança Mensal (%)</label>
+            <input type="number" id="cfgSavingsPct" step="0.5" min="0" max="100" oninput="saveConfigFromInputs()" />
+          </div>
+          <div class="form-group">
+            <label for="cfgLimitMode">Teto de Parcelas definido em:</label>
+            <select id="cfgLimitMode" onchange="saveConfigFromInputs()">
+              <option value="fixed">Valor Fixo (R$)</option>
+              <option value="pct">Percentual da Receita Base (%)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="cfgInstallmentLimit" id="cfgLimitLabel">Teto Saudável de Parcelas (R$)</label>
+          <input type="number" id="cfgInstallmentLimit" step="0.5" min="0" oninput="saveConfigFromInputs()" />
+        </div>
+
+        <div class="alert" id="cfgSavingsCalcPreview"></div>
+
+        <hr class="sep" />
+        <h3>Degraus da Escada de Rentabilidade</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cfgLadderStep1">Degrau 1 — Múltiplo (R$)</label>
+            <input type="number" id="cfgLadderStep1" step="100" min="0" oninput="saveConfigFromInputs()" />
+          </div>
+          <div class="form-group">
+            <label for="cfgLadderStep2">Degrau 2 — Destaque (R$)</label>
+            <input type="number" id="cfgLadderStep2" step="500" min="0" oninput="saveConfigFromInputs()" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Modo Individual / Casal -->
+      <div class="card">
+        <h2>Divisão Proporcional (Individual ou Casal)</h2>
+        <p class="desc">Calcula automaticamente a proporção equitativa pelas rendas ou permite ajuste manual.</p>
+        <div class="form-group">
+          <label for="cfgMode">Modo de Uso</label>
+          <select id="cfgMode" onchange="saveConfigFromInputs()">
+            <option value="individual">Individual (100%)</option>
+            <option value="casal">Casal (Divisão Proporcional)</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cfgP1Name">Nome Pessoa 1</label>
+            <input type="text" id="cfgP1Name" placeholder="Pessoa 1" oninput="saveConfigFromInputs()" />
+          </div>
+          <div class="form-group">
+            <label for="cfgP1Income">Renda Base 1 (R$)</label>
+            <input type="number" id="cfgP1Income" step="0.01" min="0" oninput="saveConfigFromInputs()" />
+          </div>
+        </div>
+        <div id="coupleFieldsWrap">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cfgP2Name">Nome Pessoa 2</label>
+              <input type="text" id="cfgP2Name" placeholder="Pessoa 2" oninput="saveConfigFromInputs()" />
+            </div>
+            <div class="form-group">
+              <label for="cfgP2Income">Renda Base 2 (R$)</label>
+              <input type="number" id="cfgP2Income" step="0.01" min="0" oninput="saveConfigFromInputs()" />
+            </div>
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="cfgManualSplit" onchange="saveConfigFromInputs()" />
+            Usar ajuste manual de porcentagem
+          </label>
+          <div class="form-row" id="manualSplitWrap" style="display:none;">
+            <div class="form-group">
+              <label for="cfgP1PctManual">% Pessoa 1</label>
+              <input type="number" id="cfgP1PctManual" min="0" max="100" step="0.1" oninput="syncManualSplit()" />
+            </div>
+            <div class="form-group">
+              <label for="cfgP2PctManual">% Pessoa 2</label>
+              <input type="number" id="cfgP2PctManual" readonly />
+            </div>
+          </div>
+          <div class="alert" id="cfgSplitResultPreview"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fatiador Config -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>Regra do Fatiador de Renda Variável / Bônus (Soma = 100%)</h2>
+          <p class="desc">Cadastre quantos destinos quiser e vincule opcionalmente às suas metas.</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="addSliceRow()">+ Adicionar Fatia</button>
+      </div>
+      <div id="cfgSlicesList"></div>
+      <div id="cfgSlicesSumAlert" style="margin-top:8px;"></div>
+    </div>
+
+    <!-- Categorias + Reset -->
+    <div class="grid-equal">
+      <div class="card">
+        <h2>Categorias do Livro-Caixa</h2>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="newCatInput" placeholder="Nova categoria..." />
+          <button type="button" class="btn btn-primary" onclick="addCategory()">Adicionar</button>
+        </div>
+        <div class="pill-list" id="cfgCategoriesList"></div>
+      </div>
+
+      <div class="card">
+        <h2>Testes, Privacidade &amp; Reset</h2>
+        <p class="desc">Todos os dados ficam salvos apenas no seu dispositivo (`localStorage`). Schema atual: <strong>v2</strong> (preparado para futuras atualizações).</p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+          <button type="button" class="btn btn-outline" onclick="loadDidacticExample()">Carregar Exemplo Didático</button>
+          <button type="button" class="btn btn-danger" onclick="resetSystem()">Zerar Sistema (1 Clique)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Modal Editar Lançamento -->
+<div class="modal-backdrop" id="editTxModal">
+  <div class="modal">
+    <div class="card-header">
+      <div>
+        <h2>Editar Lançamento</h2>
+        <p class="desc" id="editTxModalSub"></p>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeEditModal()">Fechar</button>
+    </div>
+    <form onsubmit="saveEditedTransaction(event)">
+      <input type="hidden" id="editTxId" />
+      <div class="form-group">
+        <label for="editTxDesc">Descrição</label>
+        <input type="text" id="editTxDesc" required />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="editTxType">Tipo</label>
+          <select id="editTxType" required>
+            <option value="Despesa">Despesa</option>
+            <option value="Receita">Receita</option>
+            <option value="Investimento">Investimento</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="editTxVal">Valor (R$)</label>
+          <input type="number" id="editTxVal" step="0.01" min="0.01" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="editTxDate">Data</label>
+          <input type="date" id="editTxDate" required />
+        </div>
+        <div class="form-group">
+          <label for="editTxCat">Categoria</label>
+          <select id="editTxCat" required></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="editTxPay">Pagamento</label>
+          <select id="editTxPay" required>
+            <option value="Pix/Débito">Pix/Débito</option>
+            <option value="Dinheiro">Dinheiro</option>
+            <option value="Crédito à vista">Crédito à vista</option>
+            <option value="Crédito parcelado">Crédito parcelado</option>
+            <option value="Aplicação/Caixinha">Aplicação/Caixinha</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="editTxClass">Classificação</label>
+          <select id="editTxClass" required>
+            <option value="necessario">Necessário</option>
+            <option value="superfluo">Supérfluo</option>
+            <option value="desperdicio">Desperdício</option>
+            <option value="meta">Meta</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="editTxCardId">Cartão de Crédito (opcional)</label>
+        <select id="editTxCardId"></select>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+        <button type="button" class="btn btn-outline" onclick="closeEditModal()">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Aporte em Meta -->
+<div class="modal-backdrop" id="depositGoalModal">
+  <div class="modal">
+    <div class="card-header">
+      <div>
+        <h2>Aportar na Meta</h2>
+        <p class="desc" id="depositGoalName"></p>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeDepositModal()">Fechar</button>
+    </div>
+    <form onsubmit="confirmGoalDeposit(event)">
+      <input type="hidden" id="depositGoalId" />
+      <div class="form-row">
+        <div class="form-group">
+          <label for="depositGoalVal">Valor do Aporte (R$)</label>
+          <input type="number" id="depositGoalVal" step="0.01" min="0.01" required placeholder="0,00" />
+        </div>
+        <div class="form-group">
+          <label for="depositGoalDate">Data</label>
+          <input type="date" id="depositGoalDate" required />
+        </div>
+      </div>
+      <label class="checkbox-row">
+        <input type="checkbox" id="depositGoalLogTx" checked />
+        Registrar também como Investimento no Livro-Caixa
+      </label>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+        <button type="button" class="btn btn-outline" onclick="closeDepositModal()">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Confirmar Aporte</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+<!-- Barra Inferior para Celular -->
+<nav class="mobile-nav" aria-label="Navegação Mobile">
+  <div class="mobile-nav-grid">
+    <button type="button" class="mobile-nav-btn active" data-tab="tab-1" onclick="switchTab('tab-1', this)">
+      <span class="m-ico">📊</span><span>Caixa</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="tab-2" onclick="switchTab('tab-2', this)">
+      <span class="m-ico">💳</span><span>Cartões</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="tab-3" onclick="switchTab('tab-3', this)">
+      <span class="m-ico">🎯</span><span>Metas</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="tab-4" onclick="switchTab('tab-4', this)">
+      <span class="m-ico">🏦</span><span>Patrim.</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="tab-5" onclick="switchTab('tab-5', this)">
+      <span class="m-ico">🧮</span><span>Simul.</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="tab-6" onclick="switchTab('tab-6', this)">
+      <span class="m-ico">⚙️</span><span>Config</span>
+    </button>
+  </div>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  'use strict';
+
+  const STORAGE_KEY = 'gestao_financeira_modular_v2';
+  const SCHEMA_VERSION = 2;
+
+  const DEFAULT_CATEGORIES = [
+    'Salário / Renda Fixa',
+    'Renda Variável / Bônus',
+    'Moradia',
+    'Alimentação / Mercado',
+    'Transporte',
+    'Saúde & Família',
+    'Educação',
+    'Assinaturas / Trabalho',
+    'Lazer / Viagens',
+    'Vestuário / Pessoais',
+    'Doações / Dízimo',
+    'Faturas / Parcelas Anteriores',
+    'Investimentos / Metas',
+    'Outros'
+  ];
+
+  function createEmptyState() {
+    return {
+      schemaVersion: SCHEMA_VERSION,
+      theme: 'dark',
+      config: {
+        baseIncome: 0,
+        monthlyIncomeOverrides: {},
+        savingsPct: 0,
+        installmentLimitMode: 'fixed',
+        installmentLimit: 0,
+        ladderStep1: 1000,
+        ladderStep2: 5000,
+        essentialCost: 0,
+        emergencyTargetMonths: 6,
+        mode: 'individual',
+        person1Name: '',
+        person1Income: 0,
+        person2Name: '',
+        person2Income: 0,
+        manualSplit: false,
+        person1PctManual: 50,
+        categories: [...DEFAULT_CATEGORIES],
+        slices: []
+      },
+      cards: [],
+      accounts: [],
+      transactions: [],
+      goals: [],
+      ideas: []
+    };
+  }
+
+  function migrateState(parsed) {
+    const base = createEmptyState();
+    if (!parsed || typeof parsed !== 'object') return base;
+    return {
+      schemaVersion: SCHEMA_VERSION,
+      theme: parsed.theme === 'light' ? 'light' : 'dark',
+      config: {
+        ...base.config,
+        ...(parsed.config || {}),
+        monthlyIncomeOverrides: { ...(parsed.config?.monthlyIncomeOverrides || {}) },
+        categories: Array.isArray(parsed.config?.categories) && parsed.config.categories.length
+          ? parsed.config.categories
+          : [...DEFAULT_CATEGORIES],
+        slices: Array.isArray(parsed.config?.slices) ? parsed.config.slices : []
+      },
+      cards: Array.isArray(parsed.cards) ? parsed.cards : [],
+      accounts: Array.isArray(parsed.accounts) ? parsed.accounts : [],
+      transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+      goals: Array.isArray(parsed.goals) ? parsed.goals : [],
+      ideas: Array.isArray(parsed.ideas) ? parsed.ideas : []
+    };
+  }
+
+  let state = loadState();
+  let currentTxType = 'Despesa';
+  let parsedQuickDraft = null;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return createEmptyState();
+      return migrateState(JSON.parse(raw));
+    } catch (e) {
+      return createEmptyState();
+    }
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  // Theme
+  function applyTheme() {
+    const t = state.theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    const btn = document.getElementById('themeToggleBtn');
+    if (btn) btn.textContent = t === 'dark' ? 'Tema: Escuro' : 'Tema: Claro';
+  }
+
+  window.toggleTheme = function() {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    saveState();
+    applyTheme();
+  };
+
+  // Date & Format Helpers
+  function getCurrentMonthISO() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  }
+
+  function getTodayISO() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function addMonthsToISO(iso, add) {
+    const [y, m, d] = iso.split('-').map(Number);
+    const target = new Date(y, (m - 1) + add, 1);
+    const lastDay = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
+    return `${target.getFullYear()}-${String(target.getMonth() + 1).padStart(2, '0')}-${String(Math.min(d, lastDay)).padStart(2, '0')}`;
+  }
+
+  function addMonthsToYM(ym, add) {
+    const [y, m] = ym.split('-').map(Number);
+    const d = new Date(y, (m - 1) + add, 1);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  }
+
+  function fmtMonth(ym) {
+    if (!ym) return '';
+    const [y, m] = ym.split('-').map(Number);
+    const names = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+    return `${names[(m - 1) % 12]}/${y}`;
+  }
+
+  function fmtDateBR(iso) {
+    if (!iso || iso.length < 10) return iso || '';
+    const [y, m, d] = iso.slice(0, 10).split('-');
+    return `${d}/${m}/${y}`;
+  }
+
+  function fmtBRL(v) {
+    return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  function fmtPct(v) {
+    return `${Number(v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
+  }
+
+  function esc(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove('show'), 2800);
+  }
+
+  function getRefMonth() {
+    return document.getElementById('refMonth').value || getCurrentMonthISO();
+  }
+
+  function getActiveBaseIncome(ym) {
+    const ov = state.config.monthlyIncomeOverrides[ym];
+    if (ov !== undefined && ov !== null && ov !== '' && !isNaN(Number(ov))) return Number(ov);
+    return Number(state.config.baseIncome || 0);
+  }
+
+  function getEffectiveInstallmentLimit(ym) {
+    const c = state.config;
+    if (c.installmentLimitMode === 'pct') {
+      const base = getActiveBaseIncome(ym);
+      return Number(((base * Number(c.installmentLimit || 0)) / 100).toFixed(2));
+    }
+    return Number(c.installmentLimit || 0);
+  }
+
+  function getSplitInfo() {
+    const c = state.config;
+    const p1Name = (c.person1Name || '').trim() || 'Pessoa 1';
+    const p2Name = (c.person2Name || '').trim() || 'Pessoa 2';
+    if (c.mode !== 'casal') return { isCouple: false, p1Name, p2Name, p1Pct: 100, p2Pct: 0 };
+    if (c.manualSplit) {
+      const p1 = Math.max(0, Math.min(100, Number(c.person1PctManual || 0)));
+      return { isCouple: true, p1Name, p2Name, p1Pct: p1, p2Pct: Number((100 - p1).toFixed(2)) };
+    }
+    const i1 = Math.max(0, Number(c.person1Income || 0));
+    const i2 = Math.max(0, Number(c.person2Income || 0));
+    const tot = i1 + i2;
+    if (tot <= 0) return { isCouple: true, p1Name, p2Name, p1Pct: 50, p2Pct: 50 };
+    const p1 = Number(((i1 / tot) * 100).toFixed(2));
+    return { isCouple: true, p1Name, p2Name, p1Pct: p1, p2Pct: Number((100 - p1).toFixed(2)) };
+  }
+
+  // Billing cycle helper for credit cards
+  function getTxInvoiceMonth(tx) {
+    if (tx.invoiceMonth) return tx.invoiceMonth;
+    const ym = tx.date.slice(0, 7);
+    if (!tx.cardId) return ym;
+    const card = state.cards.find(c => c.id === tx.cardId);
+    if (!card || !card.closingDay) return ym;
+    const day = parseInt(tx.date.slice(8, 10), 10) || 1;
+    // Se comprou no dia do fechamento ou depois, cai na fatura do mês seguinte
+    return day >= Number(card.closingDay) ? addMonthsToYM(ym, 1) : ym;
+  }
+
+  // Navigation
+  window.switchTab = function(tabId) {
+    document.querySelectorAll('.tab-content').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn, .mobile-nav-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-tab') === tabId);
+    });
+    document.getElementById(tabId).classList.add('active');
+    if (window.innerWidth <= 768) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  window.shiftMonth = function(delta) {
+    document.getElementById('refMonth').value = addMonthsToYM(getRefMonth(), delta);
+    syncDateInputs();
+    renderAll();
+  };
+
+  function syncDateInputs() {
+    const ym = getRefMonth();
+    const today = getTodayISO();
+    const def = today.startsWith(ym) ? today : `${ym}-05`;
+    ['txDate', 'slicerDate', 'depositGoalDate'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = def;
+    });
+  }
+
+  // ==================== SMART QUICK INPUT (OFFLINE PARSER) ====================
+  window.parseQuickInput = function() {
+    const raw = (document.getElementById('quickInput').value || '').trim();
+    const prevEl = document.getElementById('quickPreview');
+    if (!raw) {
+      prevEl.style.display = 'none';
+      parsedQuickDraft = null;
+      return;
+    }
+
+    const lower = raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+    // Detect action: fatiar
+    const isSlice = lower.includes('fatiar') || lower.includes('fatiador');
+
+    // Detect type
+    let type = 'Despesa';
+    if (/(recebi|salario|pro-labore|prolabore|ganhei|bonus|entrada|renda)/.test(lower)) type = 'Receita';
+    else if (/(investi|apliquei|aporte|tesouro|cdb|caixinha|poupanca|lci|lca)/.test(lower)) type = 'Investimento';
+
+    // Detect installments (e.g. 12x, 5x)
+    const instMatch = lower.match(/\b(\d{1,2})\s*x\b/);
+    const instTot = instMatch ? Math.max(1, Math.min(60, parseInt(instMatch[1], 10))) : 1;
+
+    // Detect amount (remove Nx first)
+    const withoutInst = raw.replace(/\b\d{1,2}\s*x\b/gi, '');
+    const valMatch = withoutInst.match(/(?:r\$\s*)?(\d{1,3}(?:\.\d{3})*(?:,\d{1,2})|\d+(?:[.,]\d{1,2})?)/i);
+    let val = 0;
+    if (valMatch) {
+      const numStr = valMatch[1].replace(/\.(?=\d{3}(?:,|$))/g, '').replace(',', '.');
+      val = Number(parseFloat(numStr) || 0);
+    }
+
+    // Detect payment method & card
+    let pay = type === 'Investimento' ? 'Aplicação/Caixinha' : 'Pix/Débito';
+    let cardId = '';
+    if (lower.includes('dinheiro') || lower.includes('especie')) pay = 'Dinheiro';
+    else if (instTot > 1 || lower.includes('parcelad')) pay = 'Crédito parcelado';
+    else if (lower.includes('credito') || lower.includes('cartao')) pay = 'Crédito à vista';
+
+    for (const c of state.cards) {
+      const cname = c.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      if (cname && lower.includes(cname)) {
+        cardId = c.id;
+        if (pay === 'Pix/Débito' && (instTot > 1 || lower.includes('credito') || lower.includes('cartao'))) {
+          pay = instTot > 1 ? 'Crédito parcelado' : 'Crédito à vista';
+        }
+        break;
+      }
+    }
+    if ((pay === 'Crédito à vista' || pay === 'Crédito parcelado') && !cardId && state.cards.length > 0) {
+      cardId = state.cards[0].id;
+    }
+
+    // Detect classification
+    let cls = type === 'Despesa' ? 'necessario' : 'meta';
+    if (lower.includes('superfluo') || lower.includes('lazer') || lower.includes('bar') || lower.includes('delivery') || lower.includes('presente')) cls = 'superfluo';
+    if (lower.includes('desperdicio') || lower.includes('multa') || lower.includes('juros')) cls = 'desperdicio';
+
+    // Detect category
+    let cat = state.config.categories[0] || 'Outros';
+    const catRules = [
+      [/onibus|uber|gasolina|combustivel|passagem|estacionamento/, 'Transporte'],
+      [/mercado|supermercado|acougue|padaria|lanche|restaurante|almoco|jantar|cafe/, 'Alimentação / Mercado'],
+      [/academia|farmacia|medico|remedio|saude|anticoncepcional/, 'Saúde & Família'],
+      [/aluguel|luz|agua|internet|condominio|casa/, 'Moradia'],
+      [/assinatura|claude|gemini|apple|icloud|jusbrasil|oab|netflix|spotify/, 'Assinaturas / Trabalho'],
+      [/viagem|hotel|pousada|cinema|lazer|bar|presente/, 'Lazer / Viagens'],
+      [/calca|roupa|tenis|camisa|levis|tatuagem/, 'Vestuário / Pessoais'],
+      [/dizimo|doacao/, 'Doações / Dízimo'],
+      [/salario|pro-labore|prolabore/, 'Salário / Renda Fixa'],
+      [/bonus|variavel|comissao|extra/, 'Renda Variável / Bônus'],
+      [/invest|tesouro|cdb|caixinha|aporte|reserva/, 'Investimentos / Metas']
+    ];
+    for (const [rx, targetCat] of catRules) {
+      if (rx.test(lower)) {
+        const found = state.config.categories.find(c => c.toLowerCase().includes(targetCat.split(' ')[0].toLowerCase()));
+        cat = found || (state.config.categories.includes(targetCat) ? targetCat : 'Outros');
+        break;
+      }
+    }
+
+    // Detect date
+    let date = document.getElementById('txDate').value || getTodayISO();
+    if (lower.includes('hoje')) date = getTodayISO();
+    else if (lower.includes('ontem')) {
+      const yest = new Date(); yest.setDate(yest.getDate() - 1);
+      date = `${yest.getFullYear()}-${String(yest.getMonth() + 1).padStart(2, '0')}-${String(yest.getDate()).padStart(2, '0')}`;
+    }
+
+    // Clean description
+    let desc = raw
+      .replace(/\b(gastei|paguei|comprei|recebi|investi|apliquei|fatiar|hoje|ontem)\b/gi, '')
+      .replace(/\b\d{1,2}\s*x\b/gi, '')
+      .replace(/(?:r\$\s*)?\d{1,3}(?:\.\d{3})*(?:,\d{1,2})|\b\d+(?:[.,]\d{1,2})?\b/gi, '')
+      .replace(/\b(dinheiro|pix|debito|credito|cartao|parcelado|a vista|com|de|no|na)\b/gi, ' ')
+      .replace(/\s+/g, ' ').trim();
+    if (!desc) desc = isSlice ? 'Renda Extra (Fatiador)' : cat;
+    desc = desc.charAt(0).toUpperCase() + desc.slice(1);
+
+    parsedQuickDraft = { isSlice, type, desc, val, date, cat, pay, cardId, cls, instTot };
+
+    if (val <= 0) {
+      prevEl.style.display = 'flex';
+      prevEl.innerHTML = `<span>Digite um valor numérico na frase para habilitar o lançamento rápido.</span>`;
+      return;
+    }
+
+    const cardObj = state.cards.find(c => c.id === cardId);
+    prevEl.style.display = 'flex';
+    prevEl.innerHTML = isSlice
+      ? `<div><strong>Ação Fatiador:</strong> Receber e fatiar <strong>${fmtBRL(val)}</strong> (${esc(desc)}) em ${fmtDateBR(date)} conforme suas fatias.</div>`
+      : `<div><strong>Prévia:</strong> <span class="badge b-gray">${type}</span> <strong>${esc(desc)}</strong> • <strong>${fmtBRL(val)}</strong> ${instTot > 1 ? `(${instTot}x de ${fmtBRL(val / instTot)})` : ''} • ${esc(cat)} • ${esc(pay)}${cardObj ? ` (${esc(cardObj.name)})` : ''} • ${fmtDateBR(date)}</div>`;
+  };
+
+  window.confirmQuickInput = function() {
+    if (!parsedQuickDraft || parsedQuickDraft.val <= 0) {
+      toast('Digite uma frase com valor (ex.: "gastei 62 ônibus dinheiro").');
+      return;
+    }
+    const d = parsedQuickDraft;
+    if (d.isSlice) {
+      document.getElementById('slicerAmount').value = d.val;
+      document.getElementById('slicerDate').value = d.date;
+      document.getElementById('slicerLabel').value = d.desc;
+      window.applySlicer();
+      document.getElementById('quickInput').value = '';
+      document.getElementById('quickPreview').style.display = 'none';
+      return;
+    }
+
+    const perInst = d.instTot > 1 ? Number((d.val / d.instTot).toFixed(2)) : Number(d.val.toFixed(2));
+    const seriesId = d.instTot > 1 ? `ser_${Date.now()}_${Math.random().toString(36).slice(2, 6)}` : null;
+
+    for (let i = 0; i < d.instTot; i++) {
+      state.transactions.push({
+        id: `tx_${Date.now()}_${i}_${Math.random().toString(36).slice(2, 6)}`,
+        seriesId,
+        date: addMonthsToISO(d.date, i),
+        type: d.type,
+        desc: d.desc,
+        cat: d.cat,
+        pay: d.pay,
+        cardId: d.cardId || '',
+        cls: d.cls,
+        instCur: i + 1,
+        instTot: d.instTot,
+        val: perInst
+      });
+    }
+    saveState();
+    document.getElementById('quickInput').value = '';
+    document.getElementById('quickPreview').style.display = 'none';
+    parsedQuickDraft = null;
+    renderAll();
+    toast('Lançamento rápido registrado!');
+  };
+
+  // ==================== TRANSACTIONS ====================
+  window.setTxType = function(type) {
+    currentTxType = type;
+    document.getElementById('btnTypeDespesa').classList.toggle('active', type === 'Despesa');
+    document.getElementById('btnTypeReceita').classList.toggle('active', type === 'Receita');
+    document.getElementById('btnTypeInvest').classList.toggle('active', type === 'Investimento');
+    const clsSel = document.getElementById('txClass');
+    const paySel = document.getElementById('txPay');
+    if (type === 'Investimento') { clsSel.value = 'meta'; paySel.value = 'Aplicação/Caixinha'; }
+    else if (type === 'Receita') { clsSel.value = 'meta'; paySel.value = 'Pix/Débito'; }
+    else { clsSel.value = 'necessario'; paySel.value = 'Pix/Débito'; }
+    document.getElementById('linkGoalWrap').style.display = type === 'Investimento' ? 'block' : 'none';
+    window.toggleCardSelect();
+  };
+
+  window.toggleCardSelect = function() {
+    const pay = document.getElementById('txPay').value;
+    const isCredit = pay === 'Crédito à vista' || pay === 'Crédito parcelado';
+    document.getElementById('txCardWrap').style.display = isCredit ? 'block' : 'none';
+  };
+
+  window.toggleInstallmentMode = function() {
+    const n = parseInt(document.getElementById('txInst').value, 10) || 1;
+    document.getElementById('instModeWrap').style.display = n > 1 ? 'block' : 'none';
+    if (n > 1 && currentTxType === 'Despesa') {
+      document.getElementById('txPay').value = 'Crédito parcelado';
+      window.toggleCardSelect();
+    }
+  };
+
+  window.addTransaction = function(e) {
+    e.preventDefault();
+    const desc = document.getElementById('txDesc').value.trim();
+    const rawVal = parseFloat(document.getElementById('txVal').value);
+    const dateStr = document.getElementById('txDate').value;
+    const cat = document.getElementById('txCat').value;
+    const pay = document.getElementById('txPay').value;
+    const cardId = (pay === 'Crédito à vista' || pay === 'Crédito parcelado') ? document.getElementById('txCardId').value : '';
+    const cls = document.getElementById('txClass').value;
+    const instTot = Math.max(1, Math.min(60, parseInt(document.getElementById('txInst').value, 10) || 1));
+    const instMode = document.getElementById('txInstMode').value;
+    const linkedGoalId = currentTxType === 'Investimento' ? document.getElementById('txGoalId').value : '';
+
+    if (!desc || isNaN(rawVal) || rawVal <= 0 || !dateStr) return;
+
+    const perInstVal = (instTot > 1 && instMode === 'total')
+      ? Number((rawVal / instTot).toFixed(2))
+      : Number(rawVal.toFixed(2));
+    const seriesId = instTot > 1 ? `ser_${Date.now()}_${Math.random().toString(36).slice(2, 6)}` : null;
+
+    for (let i = 0; i < instTot; i++) {
+      state.transactions.push({
+        id: `tx_${Date.now()}_${i}_${Math.random().toString(36).slice(2, 6)}`,
+        seriesId,
+        date: addMonthsToISO(dateStr, i),
+        type: currentTxType,
+        desc,
+        cat,
+        pay,
+        cardId,
+        cls,
+        instCur: i + 1,
+        instTot,
+        val: perInstVal
+      });
+    }
+
+    if (currentTxType === 'Investimento' && linkedGoalId) {
+      const g = state.goals.find(x => x.id === linkedGoalId);
+      if (g) g.saved = Number((Number(g.saved || 0) + perInstVal * instTot).toFixed(2));
+    }
+
+    saveState();
+    e.target.reset();
+    document.getElementById('txInst').value = 1;
+    window.toggleInstallmentMode();
+    syncDateInputs();
+    window.setTxType(currentTxType);
+    renderAll();
+    toast(instTot > 1 ? `${instTot} parcelas projetadas!` : 'Lançamento registrado!');
+  };
+
+  window.deleteTransaction = function(id) {
+    const tx = state.transactions.find(t => t.id === id);
+    if (!tx) return;
+    if (tx.seriesId && tx.instTot > 1) {
+      const all = confirm(`Parcela ${tx.instCur}/${tx.instTot}.\n\nOK = excluir TODAS as ${tx.instTot} parcelas.\nCancelar = excluir apenas esta parcela.`);
+      if (all) {
+        state.transactions = state.transactions.filter(t => t.seriesId !== tx.seriesId);
+        saveState(); renderAll(); toast('Série removida.'); return;
+      }
+    }
+    if (!confirm('Excluir este lançamento?')) return;
+    state.transactions = state.transactions.filter(t => t.id !== id);
+    saveState(); renderAll(); toast('Lançamento excluído.');
+  };
+
+  window.openEditModal = function(id) {
+    const tx = state.transactions.find(t => t.id === id);
+    if (!tx) return;
+    populateSelects();
+    document.getElementById('editTxId').value = tx.id;
+    document.getElementById('editTxDesc').value = tx.desc;
+    document.getElementById('editTxType').value = tx.type;
+    document.getElementById('editTxVal').value = tx.val;
+    document.getElementById('editTxDate').value = tx.date;
+    ensureOption('editTxCat', tx.cat);
+    document.getElementById('editTxCat').value = tx.cat;
+    ensureOption('editTxPay', tx.pay);
+    document.getElementById('editTxPay').value = tx.pay;
+    document.getElementById('editTxClass').value = tx.cls;
+    document.getElementById('editTxCardId').value = tx.cardId || '';
+    document.getElementById('editTxModalSub').textContent = tx.instTot > 1 ? `Parcela ${tx.instCur}/${tx.instTot}` : 'Edição individual';
+    document.getElementById('editTxModal').classList.add('open');
+  };
+
+  window.closeEditModal = function() { document.getElementById('editTxModal').classList.remove('open'); };
+
+  window.saveEditedTransaction = function(e) {
+    e.preventDefault();
+    const tx = state.transactions.find(t => t.id === document.getElementById('editTxId').value);
+    if (!tx) return;
+    tx.desc = document.getElementById('editTxDesc').value.trim();
+    tx.type = document.getElementById('editTxType').value;
+    tx.val = Number(parseFloat(document.getElementById('editTxVal').value).toFixed(2));
+    tx.date = document.getElementById('editTxDate').value;
+    tx.cat = document.getElementById('editTxCat').value;
+    tx.pay = document.getElementById('editTxPay').value;
+    tx.cls = document.getElementById('editTxClass').value;
+    tx.cardId = document.getElementById('editTxCardId').value;
+    saveState(); window.closeEditModal(); renderAll(); toast('Lançamento atualizado!');
+  };
+
+  function ensureOption(selId, val) {
+    const sel = document.getElementById(selId);
+    if (![...sel.options].some(o => o.value === val)) {
+      const o = document.createElement('option'); o.value = val; o.textContent = val; sel.appendChild(o);
+    }
+  }
+
+  // ==================== CREDIT CARDS ====================
+  window.saveCreditCard = function(e) {
+    e.preventDefault();
+    const editId = document.getElementById('ccEditId').value;
+    const obj = {
+      id: editId || `cc_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+      name: document.getElementById('ccName').value.trim(),
+      closingDay: Math.max(1, Math.min(31, parseInt(document.getElementById('ccCloseDay').value, 10) || 1)),
+      dueDay: Math.max(1, Math.min(31, parseInt(document.getElementById('ccDueDay').value, 10) || 10)),
+      limit: Math.max(0, Number(parseFloat(document.getElementById('ccLimit').value) || 0)),
+      note: document.getElementById('ccNote').value.trim()
+    };
+    if (!obj.name) return;
+    if (editId) {
+      const idx = state.cards.findIndex(c => c.id === editId);
+      if (idx >= 0) state.cards[idx] = obj;
+      toast('Cartão atualizado!');
+    } else {
+      state.cards.push(obj);
+      toast('Cartão cadastrado!');
+    }
+    saveState(); window.cancelCardEdit(); renderAll();
+  };
+
+  window.editCreditCard = function(id) {
+    const c = state.cards.find(x => x.id === id);
+    if (!c) return;
+    document.getElementById('ccEditId').value = c.id;
+    document.getElementById('ccName').value = c.name;
+    document.getElementById('ccCloseDay').value = c.closingDay;
+    document.getElementById('ccDueDay').value = c.dueDay;
+    document.getElementById('ccLimit').value = c.limit || '';
+    document.getElementById('ccNote').value = c.note || '';
+    document.getElementById('cardFormTitle').textContent = 'Editar Cartão de Crédito';
+    document.getElementById('ccSubmitBtn').textContent = 'Atualizar Cartão';
+    document.getElementById('ccCancelBtn').style.display = 'inline-flex';
+  };
+
+  window.cancelCardEdit = function() {
+    document.getElementById('creditCardForm').reset();
+    document.getElementById('ccEditId').value = '';
+    document.getElementById('cardFormTitle').textContent = 'Cadastrar Cartão de Crédito';
+    document.getElementById('ccSubmitBtn').textContent = 'Salvar Cartão';
+    document.getElementById('ccCancelBtn').style.display = 'none';
+  };
+
+  window.deleteCreditCard = function(id) {
+    if (!confirm('Excluir este cartão? (Os lançamentos vinculados permanecem no extrato)')) return;
+    state.cards = state.cards.filter(c => c.id !== id);
+    saveState(); renderAll(); toast('Cartão removido.');
+  };
+
+  // ==================== GOALS & SLICER ====================
+  window.saveGoal = function(e) {
+    e.preventDefault();
+    const editId = document.getElementById('goalEditId').value;
+    const obj = {
+      id: editId || `g_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+      name: document.getElementById('goalName').value.trim(),
+      asset: document.getElementById('goalAsset').value.trim() || 'Não informado',
+      months: Math.max(1, parseInt(document.getElementById('goalMonths').value, 10) || 12),
+      target: Number(parseFloat(document.getElementById('goalTarget').value).toFixed(2)),
+      saved: Number(parseFloat(document.getElementById('goalSaved').value || 0).toFixed(2)),
+      note: document.getElementById('goalNote').value.trim(),
+      dailyLiquidity: document.getElementById('goalDailyLiquidity').checked,
+      shared: document.getElementById('goalShared').checked
+    };
+    if (!obj.name || isNaN(obj.target) || obj.target <= 0) return;
+    if (editId) {
+      const idx = state.goals.findIndex(g => g.id === editId);
+      if (idx >= 0) state.goals[idx] = obj;
+      toast('Meta atualizada!');
+    } else {
+      state.goals.push(obj);
+      toast('Meta criada!');
+    }
+    saveState(); window.cancelGoalEdit(); renderAll();
+  };
+
+  window.editGoal = function(id) {
+    const g = state.goals.find(x => x.id === id);
+    if (!g) return;
+    document.getElementById('goalEditId').value = g.id;
+    document.getElementById('goalName').value = g.name;
+    document.getElementById('goalAsset').value = g.asset;
+    document.getElementById('goalMonths').value = g.months;
+    document.getElementById('goalTarget').value = g.target;
+    document.getElementById('goalSaved').value = g.saved;
+    document.getElementById('goalNote').value = g.note || '';
+    document.getElementById('goalDailyLiquidity').checked = !!g.dailyLiquidity;
+    document.getElementById('goalShared').checked = !!g.shared;
+    document.getElementById('goalFormTitle').textContent = 'Editar Meta';
+    document.getElementById('goalSubmitBtn').textContent = 'Atualizar Meta';
+    document.getElementById('goalCancelEditBtn').style.display = 'inline-flex';
+  };
+
+  window.cancelGoalEdit = function() {
+    document.getElementById('goalForm').reset();
+    document.getElementById('goalEditId').value = '';
+    document.getElementById('goalMonths').value = 12;
+    document.getElementById('goalSaved').value = 0;
+    document.getElementById('goalDailyLiquidity').checked = true;
+    document.getElementById('goalShared').checked = false;
+    document.getElementById('goalFormTitle').textContent = 'Nova Meta (Método CPA / SMART)';
+    document.getElementById('goalSubmitBtn').textContent = 'Salvar Meta';
+    document.getElementById('goalCancelEditBtn').style.display = 'none';
+  };
+
+  window.deleteGoal = function(id) {
+    if (!confirm('Excluir esta meta?')) return;
+    state.goals = state.goals.filter(g => g.id !== id);
+    state.config.slices.forEach(s => { if (s.goalId === id) s.goalId = ''; });
+    saveState(); renderAll(); toast('Meta excluída.');
+  };
+
+  window.openDepositModal = function(id) {
+    const g = state.goals.find(x => x.id === id);
+    if (!g) return;
+    document.getElementById('depositGoalId').value = g.id;
+    document.getElementById('depositGoalName').textContent = `${g.name} (${fmtBRL(g.saved)} / ${fmtBRL(g.target)})`;
+    document.getElementById('depositGoalVal').value = '';
+    syncDateInputs();
+    document.getElementById('depositGoalModal').classList.add('open');
+  };
+
+  window.closeDepositModal = function() { document.getElementById('depositGoalModal').classList.remove('open'); };
+
+  window.confirmGoalDeposit = function(e) {
+    e.preventDefault();
+    const g = state.goals.find(x => x.id === document.getElementById('depositGoalId').value);
+    const val = Number(parseFloat(document.getElementById('depositGoalVal').value).toFixed(2));
+    const date = document.getElementById('depositGoalDate').value;
+    const logTx = document.getElementById('depositGoalLogTx').checked;
+    if (!g || isNaN(val) || val <= 0) return;
+    g.saved = Number((Number(g.saved || 0) + val).toFixed(2));
+    if (logTx) {
+      state.transactions.push({
+        id: `tx_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        seriesId: null, date: date || `${getRefMonth()}-05`,
+        type: 'Investimento', desc: `Aporte: ${g.name}`,
+        cat: 'Investimentos / Metas', pay: 'Aplicação/Caixinha', cardId: '',
+        cls: 'meta', instCur: 1, instTot: 1, val
+      });
+    }
+    saveState(); window.closeDepositModal(); renderAll(); toast(`Aporte de ${fmtBRL(val)} registrado!`);
+  };
+
+  // Slicer
+  window.addSliceRow = function() {
+    state.config.slices.push({ id: `sl_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`, name: '', pct: 0, goalId: '' });
+    saveState(); renderConfigSlices(); window.renderSlicerPreview();
+  };
+
+  window.updateSlice = function(idx, field, val) {
+    if (!state.config.slices[idx]) return;
+    state.config.slices[idx][field] = field === 'pct' ? Number(parseFloat(val) || 0) : val;
+    saveState(); updateSlicesSumAlert(); window.renderSlicerPreview();
+  };
+
+  window.removeSlice = function(idx) {
+    state.config.slices.splice(idx, 1);
+    saveState(); renderConfigSlices(); window.renderSlicerPreview();
+  };
+
+  function getSlicesSum() {
+    return Number(state.config.slices.reduce((a, s) => a + Number(s.pct || 0), 0).toFixed(2));
+  }
+
+  function updateSlicesSumAlert() {
+    const sum = getSlicesSum();
+    const wrap = document.getElementById('cfgSlicesSumAlert');
+    if (state.config.slices.length === 0) {
+      wrap.innerHTML = `<div class="alert">Nenhuma fatia cadastrada. Clique em <strong>+ Adicionar Fatia</strong>.</div>`;
+    } else if (Math.abs(sum - 100) < 0.01) {
+      wrap.innerHTML = `<div class="alert success">Soma das fatias: <strong>100,0%</strong> — pronto para uso!</div>`;
+    } else {
+      const diff = Number((100 - sum).toFixed(2));
+      wrap.innerHTML = `<div class="alert danger">Soma atual: <strong>${fmtPct(sum)}</strong> (${diff > 0 ? `faltam ${fmtPct(diff)}` : `excede ${fmtPct(Math.abs(diff))}`}).</div>`;
+    }
+  }
+
+  window.renderSlicerPreview = function() {
+    const val = Number(parseFloat(document.getElementById('slicerAmount').value) || 0);
+    const sum = getSlicesSum();
+    const alertW = document.getElementById('slicerValidationAlert');
+    const listW = document.getElementById('slicerPreviewList');
+    if (state.config.slices.length === 0) {
+      alertW.innerHTML = `<div class="alert warn">Configure suas fatias na aba <strong>6. Ideias, IA &amp; Config</strong>.</div>`;
+      listW.innerHTML = ''; return;
+    }
+    alertW.innerHTML = Math.abs(sum - 100) >= 0.01
+      ? `<div class="alert danger">Fatias somam <strong>${fmtPct(sum)}</strong>. Ajuste para 100% na aba 6.</div>` : '';
+    listW.innerHTML = state.config.slices.map(s => {
+      const part = Number(((val * Number(s.pct || 0)) / 100).toFixed(2));
+      const g = state.goals.find(x => x.id === s.goalId);
+      return `<div style="display:flex;justify-content:space-between;padding:7px 10px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;background:var(--surface-2);font-size:0.83rem;">
+        <div><strong>${esc(s.name || 'Destino')}</strong> (${fmtPct(s.pct)})${g ? ` <span class="badge b-met">${esc(g.name)}</span>` : ''}</div>
+        <strong class="val-inv">${fmtBRL(part)}</strong>
+      </div>`;
+    }).join('');
+  };
+
+  window.applySlicer = function() {
+    const val = Number(parseFloat(document.getElementById('slicerAmount').value) || 0);
+    const date = document.getElementById('slicerDate').value || `${getRefMonth()}-05`;
+    const label = document.getElementById('slicerLabel').value.trim() || 'Renda Variável / Bônus';
+    const createInc = document.getElementById('slicerCreateIncome').checked;
+    if (state.config.slices.length === 0 || Math.abs(getSlicesSum() - 100) >= 0.01) {
+      toast('Configure as fatias fechando em 100% na aba 6.'); return;
+    }
+    if (val <= 0) { toast('Informe um valor maior que zero.'); return; }
+    if (createInc) {
+      state.transactions.push({
+        id: `tx_${Date.now()}_inc_${Math.random().toString(36).slice(2, 5)}`,
+        seriesId: null, date, type: 'Receita', desc: label,
+        cat: 'Renda Variável / Bônus', pay: 'Pix/Débito', cardId: '',
+        cls: 'meta', instCur: 1, instTot: 1, val: Number(val.toFixed(2))
+      });
+    }
+    let acc = 0;
+    state.config.slices.forEach((s, idx) => {
+      const last = idx === state.config.slices.length - 1;
+      const part = last ? Number((val - acc).toFixed(2)) : Number(((val * Number(s.pct || 0)) / 100).toFixed(2));
+      acc = Number((acc + part).toFixed(2));
+      if (part > 0) {
+        state.transactions.push({
+          id: `tx_${Date.now()}_sl_${idx}_${Math.random().toString(36).slice(2, 5)}`,
+          seriesId: null, date, type: 'Investimento',
+          desc: `Fatiador (${fmtPct(s.pct)}): ${s.name || 'Destino'}`,
+          cat: 'Investimentos / Metas', pay: 'Aplicação/Caixinha', cardId: '',
+          cls: 'meta', instCur: 1, instTot: 1, val: part
+        });
+        if (s.goalId) {
+          const g = state.goals.find(x => x.id === s.goalId);
+          if (g) g.saved = Number((Number(g.saved || 0) + part).toFixed(2));
+        }
+      }
+    });
+    saveState();
+    document.getElementById('slicerAmount').value = '';
+    document.getElementById('slicerLabel').value = '';
+    renderAll();
+    toast(`${fmtBRL(val)} distribuído em ${state.config.slices.length} fatias!`);
+  };
+
+  // ==================== ACCOUNTS / PATRIMONIO ====================
+  window.saveAccount = function(e) {
+    e.preventDefault();
+    const editId = document.getElementById('accEditId').value;
+    const obj = {
+      id: editId || `acc_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+      name: document.getElementById('accName').value.trim(),
+      institution: document.getElementById('accInst').value.trim(),
+      assetClass: document.getElementById('accClass').value,
+      balance: Number(parseFloat(document.getElementById('accBalance').value || 0).toFixed(2)),
+      liquidity: document.getElementById('accLiquidity').value,
+      note: document.getElementById('accNote').value.trim(),
+      isEmergency: document.getElementById('accIsEmergency').checked
+    };
+    if (!obj.name || !obj.institution) return;
+    if (editId) {
+      const idx = state.accounts.findIndex(a => a.id === editId);
+      if (idx >= 0) state.accounts[idx] = obj;
+      toast('Conta/Ativo atualizado!');
+    } else {
+      state.accounts.push(obj);
+      toast('Conta/Ativo cadastrado!');
+    }
+    saveState(); window.cancelAccountEdit(); renderAll();
+  };
+
+  window.editAccount = function(id) {
+    const a = state.accounts.find(x => x.id === id);
+    if (!a) return;
+    document.getElementById('accEditId').value = a.id;
+    document.getElementById('accName').value = a.name;
+    document.getElementById('accInst').value = a.institution;
+    document.getElementById('accClass').value = a.assetClass;
+    document.getElementById('accBalance').value = a.balance;
+    document.getElementById('accLiquidity').value = a.liquidity || 'diaria';
+    document.getElementById('accNote').value = a.note || '';
+    document.getElementById('accIsEmergency').checked = !!a.isEmergency;
+    document.getElementById('accFormTitle').textContent = 'Editar Conta / Investimento';
+    document.getElementById('accSubmitBtn').textContent = 'Atualizar';
+    document.getElementById('accCancelBtn').style.display = 'inline-flex';
+  };
+
+  window.cancelAccountEdit = function() {
+    document.getElementById('accountForm').reset();
+    document.getElementById('accEditId').value = '';
+    document.getElementById('accFormTitle').textContent = 'Cadastrar Conta / Investimento';
+    document.getElementById('accSubmitBtn').textContent = 'Salvar Conta / Ativo';
+    document.getElementById('accCancelBtn').style.display = 'none';
+  };
+
+  window.deleteAccount = function(id) {
+    if (!confirm('Remover esta conta/aplicação?')) return;
+    state.accounts = state.accounts.filter(a => a.id !== id);
+    saveState(); renderAll(); toast('Conta removida.');
+  };
+
+  window.saveProtectionConfig = function() {
+    state.config.essentialCost = Math.max(0, Number(parseFloat(document.getElementById('cfgEssentialCost').value) || 0));
+    state.config.emergencyTargetMonths = Math.max(1, parseInt(document.getElementById('cfgEmergencyTargetMonths').value, 10) || 6);
+    saveState(); renderPatrimonio();
+  };
+
+  // ==================== SIMULATORS ====================
+  window.syncInstallmentTotal = function() {
+    const el = document.getElementById('simTotalCredit');
+    if (!el.dataset.edited) el.value = document.getElementById('simFullPrice').value;
+  };
+
+  window.runCashVsCredit = function() {
+    const full = Number(parseFloat(document.getElementById('simFullPrice').value) || 0);
+    const disc = Number(parseFloat(document.getElementById('simDiscount').value) || 0);
+    const n = Math.max(1, parseInt(document.getElementById('simInstallments').value, 10) || 1);
+    const totCred = Number(parseFloat(document.getElementById('simTotalCredit').value) || full);
+    const rate = Math.max(0, Number(parseFloat(document.getElementById('simRate').value) || 0)) / 100;
+    const box = document.getElementById('simCashResult');
+    if (full <= 0) { box.innerHTML = 'Preencha o <strong>Preço Cheio</strong> para ver o resultado.'; return; }
+
+    const cash = full * (1 - disc / 100);
+    const pmt = totCred / n;
+    let pv = 0;
+    if (rate === 0) pv = totCred;
+    else for (let k = 1; k <= n; k++) pv += pmt / Math.pow(1 + rate, k);
+    let bal = cash;
+    for (let k = 1; k <= n; k++) bal = bal * (1 + rate) - pmt;
+    const diff = pv - cash;
+    const cashWins = diff >= 0;
+
+    box.innerHTML = `
+      <div class="alert ${cashWins ? 'success' : ''}" style="margin-bottom:10px;">
+        <strong>Veredito:</strong> ${cashWins
+          ? `Compensa <strong>À VISTA com desconto</strong> — economia presente de <strong>${fmtBRL(Math.abs(diff))}</strong>.`
+          : `Compensa <strong>PARCELAR e investir</strong> — ganho presente de <strong>${fmtBRL(Math.abs(diff))}</strong> (sobra final líquida: <strong>${fmtBRL(bal)}</strong>).`}
+      </div>
+      <div class="form-row">
+        <div class="stat-mini"><span>À Vista (${fmtPct(disc)} desc.)</span><strong>${fmtBRL(cash)}</strong></div>
+        <div class="stat-mini"><span>Valor Presente (${n}x ${fmtBRL(pmt)})</span><strong>${fmtBRL(pv)}</strong></div>
+      </div>`;
+  };
+
+  window.runBigGoalSim = function() {
+    const price = Number(parseFloat(document.getElementById('sim2Price').value) || 0);
+    const n = Math.max(1, parseInt(document.getElementById('sim2Months').value, 10) || 1);
+    const inflAA = Math.max(0, Number(parseFloat(document.getElementById('sim2Infl').value) || 0)) / 100;
+    const invAM = Math.max(0, Number(parseFloat(document.getElementById('sim2InvRate').value) || 0)) / 100;
+    const consAdm = Math.max(0, Number(parseFloat(document.getElementById('sim2ConsAdm').value) || 0)) / 100;
+    const finAM = Math.max(0, Number(parseFloat(document.getElementById('sim2FinRate').value) || 0)) / 100;
+    const box = document.getElementById('sim2Result');
+    if (price <= 0) { box.innerHTML = 'Informe o <strong>Valor Atual do Bem</strong> para comparar os 3 cenários.'; return; }
+
+    const years = n / 12;
+    const futurePrice = price * Math.pow(1 + inflAA, years);
+
+    // 1. Poupar & Investir para atingir futurePrice
+    const pmtSave = invAM === 0
+      ? futurePrice / n
+      : futurePrice * invAM / (Math.pow(1 + invAM, n) - 1);
+    const totalOutSave = pmtSave * n;
+
+    // 2. Consórcio (aprox. sem considerar antecipação por lance, taxa adm sobre valor corrigido médio)
+    const consTotal = price * (1 + consAdm);
+    const consPmtInit = consTotal / n;
+
+    // 3. Financiamento (Tabela Price)
+    const finPmt = finAM === 0
+      ? price / n
+      : price * (finAM * Math.pow(1 + finAM, n)) / (Math.pow(1 + finAM, n) - 1);
+    const finTotal = finPmt * n;
+
+    box.innerHTML = `
+      <div class="alert" style="margin-bottom:10px;">
+        <strong>Efeito da Inflação (${fmtPct(inflAA * 100)} a.a.):</strong> Em ${n} meses, o que custa ${fmtBRL(price)} hoje custará aprox. <strong>${fmtBRL(futurePrice)}</strong>.
+      </div>
+      <div class="grid-3">
+        <div class="stat-mini">
+          <span>1. Poupar &amp; Investir</span>
+          <strong class="val-pos">${fmtBRL(pmtSave)}/mês</strong>
+          <small style="color:var(--muted);">Sai do bolso: ${fmtBRL(totalOutSave)}</small>
+        </div>
+        <div class="stat-mini">
+          <span>2. Consórcio (${fmtPct(consAdm * 100)} adm)</span>
+          <strong style="color:var(--warning);">${fmtBRL(consPmtInit)}/mês*</strong>
+          <small style="color:var(--muted);">Base: ${fmtBRL(consTotal)} (+ INCC/IPCA)</small>
+        </div>
+        <div class="stat-mini">
+          <span>3. Financiamento (${fmtPct(finAM * 100)} a.m.)</span>
+          <strong class="val-neg">${fmtBRL(finPmt)}/mês</strong>
+          <small style="color:var(--muted);">Total pago: ${fmtBRL(finTotal)}</small>
+        </div>
+      </div>`;
+  };
+
+  // ==================== IDEAS & AI BRIDGE ====================
+  window.addIdea = function(e) {
+    e.preventDefault();
+    const title = document.getElementById('ideaTitle').value.trim();
+    const tag = document.getElementById('ideaTag').value;
+    const text = document.getElementById('ideaText').value.trim();
+    if (!title) return;
+    state.ideas.unshift({
+      id: `id_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+      date: getTodayISO(), title, tag, text, done: false
+    });
+    saveState();
+    e.target.reset();
+    renderIdeas();
+    toast('Ideia salva no caderno!');
+  };
+
+  window.toggleIdeaDone = function(id) {
+    const it = state.ideas.find(x => x.id === id);
+    if (!it) return;
+    it.done = !it.done;
+    saveState(); renderIdeas();
+  };
+
+  window.deleteIdea = function(id) {
+    state.ideas = state.ideas.filter(x => x.id !== id);
+    saveState(); renderIdeas();
+  };
+
+  window.ideaToGoal = function(id) {
+    const it = state.ideas.find(x => x.id === id);
+    if (!it) return;
+    window.switchTab('tab-3');
+    document.getElementById('goalName').value = it.title;
+    document.getElementById('goalNote').value = it.text || '';
+    document.getElementById('goalTarget').focus();
+    toast('Preencha valor alvo e prazo para criar a Meta!');
+  };
+
+  window.ideaToTx = function(id) {
+    const it = state.ideas.find(x => x.id === id);
+    if (!it) return;
+    window.switchTab('tab-1');
+    document.getElementById('txDesc').value = it.title;
+    document.getElementById('txVal').focus();
+    toast('Preencha o valor para registrar o Lançamento!');
+  };
+
+  window.copyContextForAI = function() {
+    const ym = getRefMonth();
+    const monthTxs = state.transactions.filter(t => t.date.startsWith(ym));
+    const rec = monthTxs.filter(t => t.type === 'Receita').reduce((a, t) => a + t.val, 0);
+    const desp = monthTxs.filter(t => t.type === 'Despesa').reduce((a, t) => a + t.val, 0);
+    const inv = monthTxs.filter(t => t.type === 'Investimento').reduce((a, t) => a + t.val, 0);
+    const split = getSplitInfo();
+
+    const summary = {
+      mes_referencia: ym,
+      resumo_mes: { receitas: rec, despesas: desp, investimentos: inv, saldo_livre: rec - desp - inv },
+      config: {
+        receita_base: getActiveBaseIncome(ym),
+        meta_poupanca_pct: state.config.savingsPct,
+        teto_parcelas: getEffectiveInstallmentLimit(ym),
+        modo: state.config.mode,
+        divisao: split,
+        fatias_renda_extra: state.config.slices.map(s => ({ nome: s.name, pct: s.pct }))
+      },
+      cartoes: state.cards.map(c => ({ nome: c.name, fechamento: c.closingDay, vencimento: c.dueDay, limite: c.limit })),
+      metas: state.goals.map(g => ({ nome: g.name, alvo: g.target, guardado: g.saved, prazo_meses: g.months, compartilhada: g.shared, ativo: g.asset })),
+      patrimonio: state.accounts.map(a => ({ nome: a.name, instituicao: a.institution, classe: a.assetClass, saldo: a.balance })),
+      ideias_pendentes: state.ideas.filter(i => !i.done).map(i => ({ titulo: i.title, tipo: i.tag, detalhes: i.text }))
+    };
+
+    const promptText =
+`Aqui está o retrato atual do meu app de Gestão Financeira (${ym}):
+${JSON.stringify(summary, null, 2)}
+
+Analise minha situação e, se eu pedir para cadastrar lançamentos, metas, contas ou ideias no aplicativo, me responda também com um bloco JSON puro neste formato exato para eu colar no app:
+{
+  "transactions": [{"date":"YYYY-MM-DD","type":"Despesa|Receita|Investimento","desc":"...","cat":"...","pay":"Pix/Débito|Dinheiro|Crédito à vista|Crédito parcelado|Aplicação/Caixinha","cls":"necessario|superfluo|desperdicio|meta","instTot":1,"val":0}],
+  "goals": [{"name":"...","asset":"...","months":12,"target":0,"saved":0,"note":"...","dailyLiquidity":true,"shared":false}],
+  "accounts": [{"name":"...","institution":"...","assetClass":"...","balance":0,"liquidity":"diaria|prazo","note":"...","isEmergency":false}],
+  "ideas": [{"title":"...","tag":"Plano|Estudo|Ideia App|Meta Futura","text":"..."}]
+}`;
+
+    navigator.clipboard.writeText(promptText).then(
+      () => toast('Contexto copiado! Cole no Gemini ou Claude.'),
+      () => {
+        document.getElementById('aiActionInput').value = promptText;
+        toast('Contexto colocado na caixa abaixo para você copiar.');
+      }
+    );
+  };
+
+  window.applyAIActions = function() {
+    let raw = (document.getElementById('aiActionInput').value || '').trim();
+    if (!raw) { toast('Cole o bloco JSON retornado pela IA.'); return; }
+    // Extract JSON block if wrapped in markdown fences
+    const match = raw.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    if (match) raw = match[1].trim();
+
+    let data;
+    try { data = JSON.parse(raw); }
+    catch (e) { toast('JSON inválido. Verifique o formato colado.'); return; }
+
+    let addedTx = 0, addedGoals = 0, addedAcc = 0, addedIdeas = 0;
+
+    if (Array.isArray(data.transactions)) {
+      data.transactions.forEach((t, idx) => {
+        const val = Number(parseFloat(t.val) || 0);
+        if (val <= 0) return;
+        const instTot = Math.max(1, Math.min(60, parseInt(t.instTot || 1, 10)));
+        const date = t.date || getTodayISO();
+        const cat = t.cat || 'Outros';
+        if (!state.config.categories.includes(cat)) state.config.categories.push(cat);
+        const seriesId = instTot > 1 ? `ser_ai_${Date.now()}_${idx}` : null;
+        const perInst = t.valIsTotal && instTot > 1 ? Number((val / instTot).toFixed(2)) : Number(val.toFixed(2));
+        for (let i = 0; i < instTot; i++) {
+          state.transactions.push({
+            id: `tx_ai_${Date.now()}_${idx}_${i}_${Math.random().toString(36).slice(2, 5)}`,
+            seriesId, date: addMonthsToISO(date, i),
+            type: normalizeType(t.type), desc: t.desc || 'Lançamento IA',
+            cat, pay: t.pay || 'Pix/Débito', cardId: t.cardId || '',
+            cls: normalizeClass(t.cls), instCur: i + 1, instTot, val: perInst
+          });
+          addedTx++;
+        }
+      });
+    }
+
+    if (Array.isArray(data.goals)) {
+      data.goals.forEach((g, idx) => {
+        if (!g.name || !(Number(g.target) > 0)) return;
+        state.goals.push({
+          id: `g_ai_${Date.now()}_${idx}`,
+          name: g.name, asset: g.asset || 'Não informado',
+          months: Math.max(1, parseInt(g.months || 12, 10)),
+          target: Number(g.target), saved: Number(g.saved || 0),
+          note: g.note || '', dailyLiquidity: g.dailyLiquidity !== false, shared: !!g.shared
+        });
+        addedGoals++;
+      });
+    }
+
+    if (Array.isArray(data.accounts)) {
+      data.accounts.forEach((a, idx) => {
+        if (!a.name) return;
+        state.accounts.push({
+          id: `acc_ai_${Date.now()}_${idx}`,
+          name: a.name, institution: a.institution || 'Instituição',
+          assetClass: a.assetClass || 'Outros', balance: Number(a.balance || 0),
+          liquidity: a.liquidity === 'prazo' ? 'prazo' : 'diaria',
+          note: a.note || '', isEmergency: !!a.isEmergency
+        });
+        addedAcc++;
+      });
+    }
+
+    if (Array.isArray(data.ideas)) {
+      data.ideas.forEach((it, idx) => {
+        if (!it.title) return;
+        state.ideas.unshift({
+          id: `id_ai_${Date.now()}_${idx}`,
+          date: getTodayISO(), title: it.title, tag: it.tag || 'Plano', text: it.text || '', done: false
+        });
+        addedIdeas++;
+      });
+    }
+
+    saveState();
+    document.getElementById('aiActionInput').value = '';
+    renderAll();
+    toast(`IA aplicada: +${addedTx} lanç., +${addedGoals} metas, +${addedAcc} contas, +${addedIdeas} ideias!`);
+  };
+
+  // ==================== CONFIG HANDLERS ====================
+  window.saveConfigFromInputs = function() {
+    const c = state.config;
+    c.baseIncome = Math.max(0, Number(parseFloat(document.getElementById('cfgBaseIncome').value) || 0));
+    c.savingsPct = Math.max(0, Math.min(100, Number(parseFloat(document.getElementById('cfgSavingsPct').value) || 0)));
+    c.installmentLimitMode = document.getElementById('cfgLimitMode').value;
+    c.installmentLimit = Math.max(0, Number(parseFloat(document.getElementById('cfgInstallmentLimit').value) || 0));
+    c.ladderStep1 = Math.max(0, Number(parseFloat(document.getElementById('cfgLadderStep1').value) || 0));
+    c.ladderStep2 = Math.max(0, Number(parseFloat(document.getElementById('cfgLadderStep2').value) || 0));
+    c.mode = document.getElementById('cfgMode').value;
+    c.person1Name = document.getElementById('cfgP1Name').value;
+    c.person1Income = Math.max(0, Number(parseFloat(document.getElementById('cfgP1Income').value) || 0));
+    c.person2Name = document.getElementById('cfgP2Name').value;
+    c.person2Income = Math.max(0, Number(parseFloat(document.getElementById('cfgP2Income').value) || 0));
+    c.manualSplit = document.getElementById('cfgManualSplit').checked;
+    saveState(); renderAll();
+  };
+
+  window.saveMonthIncomeOverride = function() {
+    const ym = getRefMonth();
+    const raw = document.getElementById('cfgMonthIncomeOverride').value;
+    if (raw === '' || raw === null) delete state.config.monthlyIncomeOverrides[ym];
+    else state.config.monthlyIncomeOverrides[ym] = Math.max(0, Number(parseFloat(raw) || 0));
+    saveState(); renderAll();
+  };
+
+  window.syncManualSplit = function() {
+    const p1 = Math.max(0, Math.min(100, Number(parseFloat(document.getElementById('cfgP1PctManual').value) || 0)));
+    state.config.person1PctManual = p1;
+    document.getElementById('cfgP2PctManual').value = Number((100 - p1).toFixed(1));
+    saveState(); renderAll();
+  };
+
+  window.addCategory = function() {
+    const el = document.getElementById('newCatInput');
+    const name = el.value.trim();
+    if (!name || state.config.categories.includes(name)) return;
+    state.config.categories.push(name);
+    el.value = '';
+    saveState(); renderAll(); toast(`Categoria "${name}" adicionada.`);
+  };
+
+  window.removeCategory = function(idx) {
+    if (state.config.categories.length <= 1) return;
+    state.config.categories.splice(idx, 1);
+    saveState(); renderAll();
+  };
+
+  // ==================== EXAMPLE & RESET ====================
+  window.loadDidacticExample = function() {
+    if (!confirm('Carregar um Exemplo Didático genérico? (Substitui os dados atuais)')) return;
+    const ym = getRefMonth();
+    const cc1 = 'cc_demo_1', g1 = 'g_demo_1', g2 = 'g_demo_2', g3 = 'g_demo_3';
+    state = migrateState({
+      schemaVersion: SCHEMA_VERSION,
+      theme: state.theme,
+      config: {
+        baseIncome: 5000, savingsPct: 30, installmentLimitMode: 'pct', installmentLimit: 20,
+        ladderStep1: 1000, ladderStep2: 5000, essentialCost: 2200, emergencyTargetMonths: 6,
+        mode: 'casal', person1Name: 'Pessoa A', person1Income: 5000,
+        person2Name: 'Pessoa B', person2Income: 3000, manualSplit: false, person1PctManual: 62.5,
+        categories: [...DEFAULT_CATEGORIES],
+        slices: [
+          { id: 'sl1', name: 'Reserva de Emergência', pct: 40, goalId: g1 },
+          { id: 'sl2', name: 'Projeto Viagem', pct: 35, goalId: g2 },
+          { id: 'sl3', name: 'Objetivo Longo Prazo', pct: 25, goalId: g3 }
+        ]
+      },
+      cards: [
+        { id: cc1, name: 'Cartão Principal', closingDay: 5, dueDay: 12, limit: 4500, note: 'Sem anuidade' }
+      ],
+      accounts: [
+        { id: 'a1', name: 'CDB Liquidez Diária', institution: 'Banco A', assetClass: 'CDB / Caixinha (Liquidez Diária)', balance: 5200, liquidity: 'diaria', note: '100% CDI', isEmergency: true },
+        { id: 'a2', name: 'Caixinha Viagem', institution: 'Banco B', assetClass: 'CDB / Caixinha (Liquidez Diária)', balance: 1500, liquidity: 'diaria', note: '100% CDI', isEmergency: false },
+        { id: 'a3', name: 'Tesouro IPCA+', institution: 'Corretora', assetClass: 'Tesouro IPCA+ / RendA+', balance: 4000, liquidity: 'prazo', note: 'Longo prazo', isEmergency: false }
+      ],
+      goals: [
+        { id: g1, name: 'Reserva de Emergência', asset: 'CDB 100% CDI', months: 12, target: 13200, saved: 5200, note: '6 meses essenciais', dailyLiquidity: true, shared: false },
+        { id: g2, name: 'Viagem Férias', asset: 'Caixinha Liquidez Diária', months: 8, target: 6000, saved: 1500, note: 'Pagar à vista no Pix', dailyLiquidity: true, shared: true },
+        { id: g3, name: 'Fundo Futuro', asset: 'Tesouro Selic -> LCI', months: 48, target: 80000, saved: 4000, note: 'Escada de rentabilidade', dailyLiquidity: true, shared: true }
+      ],
+      transactions: [
+        { id: 't1', seriesId: null, date: `${ym}-05`, type: 'Receita', desc: 'Salário Mensal (Exemplo)', cat: 'Salário / Renda Fixa', pay: 'Pix/Débito', cardId: '', cls: 'meta', instCur: 1, instTot: 1, val: 5000 },
+        { id: 't2', seriesId: null, date: `${ym}-05`, type: 'Investimento', desc: 'Aporte Reserva', cat: 'Investimentos / Metas', pay: 'Aplicação/Caixinha', cardId: '', cls: 'meta', instCur: 1, instTot: 1, val: 1000 },
+        { id: 't3', seriesId: null, date: `${ym}-05`, type: 'Investimento', desc: 'Aporte Viagem', cat: 'Investimentos / Metas', pay: 'Aplicação/Caixinha', cardId: '', cls: 'meta', instCur: 1, instTot: 1, val: 500 },
+        { id: 't4', seriesId: null, date: `${ym}-07`, type: 'Despesa', desc: 'Moradia / Contas', cat: 'Moradia', pay: 'Pix/Débito', cardId: '', cls: 'necessario', instCur: 1, instTot: 1, val: 1400 },
+        { id: 't5', seriesId: null, date: `${ym}-09`, type: 'Despesa', desc: 'Supermercado', cat: 'Alimentação / Mercado', pay: 'Pix/Débito', cardId: '', cls: 'necessario', instCur: 1, instTot: 1, val: 750 },
+        { id: 't6', seriesId: null, date: `${ym}-03`, type: 'Despesa', desc: 'Jantar fora', cat: 'Lazer / Viagens', pay: 'Crédito à vista', cardId: cc1, cls: 'superfluo', instCur: 1, instTot: 1, val: 180 },
+        { id: 't7', seriesId: null, date: `${ym}-04`, type: 'Despesa', desc: 'Assinatura esquecida', cat: 'Assinaturas / Trabalho', pay: 'Crédito à vista', cardId: cc1, cls: 'desperdicio', instCur: 1, instTot: 1, val: 45 }
+      ],
+      ideas: [
+        { id: 'id1', date: getTodayISO(), title: 'Revisar assinaturas recorrentes a cada 3 meses', tag: 'Estudo', text: 'Cancelar tudo que não foi usado nos últimos 30 dias.', done: false }
+      ]
+    });
+    for (let i = 0; i < 6; i++) {
+      state.transactions.push({
+        id: `t_inst_${i}`, seriesId: 'ser_demo_1', date: addMonthsToISO(`${ym}-02`, i),
+        type: 'Despesa', desc: 'Equipamento de Trabalho', cat: 'Educação',
+        pay: 'Crédito parcelado', cardId: cc1, cls: 'necessario', instCur: i + 1, instTot: 6, val: 280
+      });
+    }
+    saveState(); renderAll(); window.switchTab('tab-1'); toast('Exemplo Didático carregado!');
+  };
+
+  window.resetSystem = function() {
+    if (!confirm('Zerar TODO o sistema? Faça um Backup JSON antes se quiser guardar seus dados.')) return;
+    const t = state.theme;
+    state = createEmptyState();
+    state.theme = t;
+    saveState(); renderAll(); toast('Sistema zerado!');
+  };
+
+  // ==================== CSV & JSON PORTABILITY ====================
+  function csvSafe(v) { return String(v ?? '').replace(/;/g, ',').replace(/[\r\n]+/g, ' '); }
+
+  window.exportCSV = function() {
+    const header = 'Data;Tipo;Descricao;Categoria;Pagamento;Classificacao;Parcela;Valor_BRL';
+    const sorted = [...state.transactions].sort((a, b) => a.date.localeCompare(b.date));
+    const lines = sorted.map(t => [
+      csvSafe(t.date), csvSafe(t.type), csvSafe(t.desc), csvSafe(t.cat),
+      csvSafe(t.pay), csvSafe(t.cls), `${t.instCur || 1}/${t.instTot || 1}`,
+      Number(t.val || 0).toFixed(2).replace('.', ',')
+    ].join(';'));
+    downloadBlob('\uFEFF' + [header, ...lines].join('\r\n'), `gestao_financeira_${getRefMonth()}.csv`, 'text/csv;charset=utf-8;');
+    toast(`CSV exportado (${sorted.length} registros).`);
+  };
+
+  window.importCSV = function(ev) {
+    const file = ev.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const text = String(e.target.result || '').replace(/^\uFEFF/, '');
+        const rows = text.split(/\r?\n/).map(r => r.trim()).filter(Boolean);
+        if (rows.length < 2) { toast('CSV vazio.'); return; }
+        const sep = rows[0].includes(';') ? ';' : ',';
+        const imported = [];
+        for (let r = 1; r < rows.length; r++) {
+          const cols = rows[r].split(sep).map(c => c.trim().replace(/^"|"$/g, ''));
+          if (cols.length < 8) continue;
+          const date = normalizeDate(cols[0]);
+          const val = Number(parseFloat(cols[7].replace(/[R$\s]/g, '').replace(/\.(?=\d{3}(?:,|$))/g, '').replace(',', '.')));
+          if (!date || isNaN(val) || val <= 0) continue;
+          const cat = cols[3] || 'Outros';
+          if (!state.config.categories.includes(cat)) state.config.categories.push(cat);
+          const pp = (cols[6] || '1/1').split('/');
+          const cur = Math.max(1, parseInt(pp[0], 10) || 1);
+          const tot = Math.max(cur, parseInt(pp[1], 10) || 1);
+          imported.push({
+            id: `tx_csv_${Date.now()}_${r}_${Math.random().toString(36).slice(2, 5)}`,
+            seriesId: tot > 1 ? `ser_csv_${cols[2]}_${tot}` : null,
+            date, type: normalizeType(cols[1]), desc: cols[2] || 'Sem descrição',
+            cat, pay: cols[4] || 'Pix/Débito', cardId: '',
+            cls: normalizeClass(cols[5]), instCur: cur, instTot: tot, val: Number(val.toFixed(2))
+          });
+        }
+        if (!imported.length) { toast('Nenhum registro válido.'); return; }
+        const merge = confirm(`${imported.length} registros encontrados.\n\nOK = SOMAR aos atuais.\nCancelar = SUBSTITUIR todos os atuais.`);
+        state.transactions = merge ? state.transactions.concat(imported) : imported;
+        saveState(); renderAll(); toast(`${imported.length} lançamentos importados!`);
+      } catch (err) { toast('Erro ao importar CSV.'); }
+      finally { ev.target.value = ''; }
+    };
+    reader.readAsText(file, 'UTF-8');
+  };
+
+  function normalizeDate(s) {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    const m = s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    return m ? `${m[3]}-${m[2]}-${m[1]}` : null;
+  }
+
+  function normalizeType(s) {
+    const x = String(s || '').toLowerCase();
+    if (x.includes('rec')) return 'Receita';
+    if (x.includes('inv')) return 'Investimento';
+    return 'Despesa';
+  }
+
+  function normalizeClass(s) {
+    const x = String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    if (x.includes('super')) return 'superfluo';
+    if (x.includes('desp')) return 'desperdicio';
+    if (x.includes('met')) return 'meta';
+    return 'necessario';
+  }
+
+  window.exportJSON = function() {
+    downloadBlob(JSON.stringify(state, null, 2), `backup_financas_v${SCHEMA_VERSION}_${getTodayISO()}.json`, 'application/json;charset=utf-8;');
+    toast('Backup JSON salvo!');
+  };
+
+  window.importJSON = function(ev) {
+    const file = ev.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        if (!parsed || typeof parsed !== 'object') { toast('JSON inválido.'); return; }
+        if (!confirm('Importar este backup JSON? Os dados atuais serão substituídos.')) return;
+        state = migrateState(parsed);
+        saveState(); applyTheme();
+        if (parsed.defaultMonth) document.getElementById('refMonth').value = parsed.defaultMonth;
+        syncDateInputs(); renderAll();
+        toast('Backup JSON importado com sucesso!');
+      } catch (err) { toast('Erro ao ler JSON.'); }
+      finally { ev.target.value = ''; }
+    };
+    reader.readAsText(file, 'UTF-8');
+  };
+
+  function downloadBlob(content, filename, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  // ==================== RENDERERS ====================
+  function populateSelects() {
+    const cats = state.config.categories;
+    ['txCat', 'editTxCat'].forEach(id => {
+      const sel = document.getElementById(id); if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+      if (prev && cats.includes(prev)) sel.value = prev;
+    });
+
+    ['txCardId', 'editTxCardId'].forEach(id => {
+      const sel = document.getElementById(id); if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = `<option value="">— Nenhum / Cartão genérico —</option>` +
+        state.cards.map(c => `<option value="${esc(c.id)}">${esc(c.name)} (Fecha dia ${c.closingDay} • Vence dia ${c.dueDay})</option>`).join('');
+      if (prev && state.cards.some(c => c.id === prev)) sel.value = prev;
+    });
+
+    const gSel = document.getElementById('txGoalId');
+    if (gSel) {
+      const prev = gSel.value;
+      gSel.innerHTML = `<option value="">— Não vincular a nenhuma meta —</option>` +
+        state.goals.map(g => `<option value="${esc(g.id)}">${esc(g.name)} (${fmtBRL(g.saved)} / ${fmtBRL(g.target)})</option>`).join('');
+      if (prev && state.goals.some(g => g.id === prev)) gSel.value = prev;
+    }
+  }
+
+  function renderHeader() {
+    const ym = getRefMonth();
+    const split = getSplitInfo();
+    const titleEl = document.getElementById('appTitle');
+    const subEl = document.getElementById('appSubtitle');
+
+    if (split.isCouple && (state.config.person1Name || state.config.person2Name)) {
+      titleEl.textContent = `Gestão Financeira — ${split.p1Name} & ${split.p2Name}`;
+      subEl.textContent = `Casal (${fmtPct(split.p1Pct)} / ${fmtPct(split.p2Pct)}) • ${fmtMonth(ym)} • Schema v${SCHEMA_VERSION}`;
+    } else if (state.config.person1Name) {
+      titleEl.textContent = `Gestão Financeira — ${split.p1Name}`;
+      subEl.textContent = `Individual • ${fmtMonth(ym)} • Schema v${SCHEMA_VERSION}`;
+    } else {
+      titleEl.textContent = 'Gestão Financeira Modular';
+      subEl.textContent = `Atemporal • 100% Parametrizável • ${fmtMonth(ym)}`;
+    }
+
+    const monthTxs = state.transactions.filter(t => t.date.startsWith(ym));
+    const rec = monthTxs.filter(t => t.type === 'Receita').reduce((a, t) => a + Number(t.val || 0), 0);
+    const desp = monthTxs.filter(t => t.type === 'Despesa').reduce((a, t) => a + Number(t.val || 0), 0);
+    const inv = monthTxs.filter(t => t.type === 'Investimento').reduce((a, t) => a + Number(t.val || 0), 0);
+    const saldo = rec - desp - inv;
+
+    const baseInc = getActiveBaseIncome(ym);
+    const savePct = Number(state.config.savingsPct || 0);
+    const sugSave = baseInc * (savePct / 100);
+    const cap = Math.max(0, baseInc - sugSave);
+    const denom = rec > 0 ? rec : baseInc;
+    const despPct = denom > 0 ? (desp / denom) * 100 : 0;
+
+    document.getElementById('kpiReceitas').textContent = fmtBRL(rec);
+    document.getElementById('kpiReceitasSub').textContent = baseInc > 0 ? `Base ref.: ${fmtBRL(baseInc)}` : 'Configure na aba 6';
+    document.getElementById('kpiDespesas').textContent = fmtBRL(desp);
+    document.getElementById('kpiDespesasSub').textContent = `${fmtPct(despPct)} da receita${cap > 0 ? ` • Teto: ${fmtBRL(cap)}` : ''}`;
+    document.getElementById('kpiInvest').textContent = fmtBRL(inv);
+    document.getElementById('kpiInvestSub').textContent = sugSave > 0 ? `Meta: ${fmtBRL(sugSave)} (${fmtPct(savePct)})` : 'Defina % na aba 6';
+    document.getElementById('kpiSaldo').textContent = fmtBRL(saldo);
+    document.getElementById('kpiSaldoCard').classList.toggle('negative', saldo < 0);
+    document.getElementById('kpiSaldoSub').textContent = saldo < 0 ? 'Atenção: saldo negativo no mês' : 'Receitas − Despesas − Investimentos';
+    document.getElementById('budgetCapBadge').textContent = cap > 0 ? `Teto livre: ${fmtBRL(cap)}` : 'Teto não definido';
+
+    const empty = state.transactions.length === 0 && state.goals.length === 0 && state.accounts.length === 0 && state.config.baseIncome === 0;
+    document.getElementById('onboardingBanner').style.display = empty ? 'block' : 'none';
+  }
+
+  window.renderTransactions = function() {
+    const ym = getRefMonth();
+    const search = (document.getElementById('filterSearch').value || '').toLowerCase().trim();
+    const typeF = document.getElementById('filterType').value;
+    const classF = document.getElementById('filterClass').value;
+
+    const monthTxs = state.transactions.filter(t => t.date.startsWith(ym)).sort((a, b) => b.date.localeCompare(a.date));
+    const expTxs = monthTxs.filter(t => t.type === 'Despesa');
+    const totExp = expTxs.reduce((a, t) => a + Number(t.val || 0), 0);
+    const nec = expTxs.filter(t => t.cls === 'necessario').reduce((a, t) => a + Number(t.val || 0), 0);
+    const sup = expTxs.filter(t => t.cls === 'superfluo').reduce((a, t) => a + Number(t.val || 0), 0);
+    const des = expTxs.filter(t => t.cls === 'desperdicio').reduce((a, t) => a + Number(t.val || 0), 0);
+
+    const pN = totExp > 0 ? (nec / totExp) * 100 : 0;
+    const pS = totExp > 0 ? (sup / totExp) * 100 : 0;
+    const pD = totExp > 0 ? (des / totExp) * 100 : 0;
+    document.getElementById('qNecVal').textContent = fmtBRL(nec); document.getElementById('qNecPct').textContent = fmtPct(pN);
+    document.getElementById('qSupVal').textContent = fmtBRL(sup); document.getElementById('qSupPct').textContent = fmtPct(pS);
+    document.getElementById('qDesVal').textContent = fmtBRL(des); document.getElementById('qDesPct').textContent = fmtPct(pD);
+    const bar = document.getElementById('qualityBar');
+    bar.children[0].style.width = `${pN}%`; bar.children[1].style.width = `${pS}%`; bar.children[2].style.width = `${pD}%`;
+
+    const catMap = {};
+    expTxs.forEach(t => { catMap[t.cat] = (catMap[t.cat] || 0) + Number(t.val || 0); });
+    const catWrap = document.getElementById('categorySummaryWrap');
+    const catArr = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
+    catWrap.innerHTML = catArr.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;">` + catArr.map(([c, v]) => `<span class="badge b-gray">${esc(c)}: ${fmtBRL(v)}</span>`).join('') + `</div>` : '';
+
+    const filtered = monthTxs.filter(t => {
+      if (typeF !== 'ALL' && t.type !== typeF) return false;
+      if (classF !== 'ALL' && t.cls !== classF) return false;
+      const card = state.cards.find(c => c.id === t.cardId);
+      const hay = `${t.desc} ${t.cat} ${t.pay} ${card ? card.name : ''}`.toLowerCase();
+      if (search && !hay.includes(search)) return false;
+      return true;
+    });
+
+    document.getElementById('extractSubtitle').textContent = `${filtered.length} lançamento(s) em ${fmtMonth(ym)}.`;
+    const tbody = document.getElementById('txTableBody');
+    if (!filtered.length) {
+      tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state">Nenhum lançamento em ${fmtMonth(ym)}.</div></td></tr>`;
+      return;
+    }
+
+    const bMap = { necessario: ['b-nec', 'Necessário'], superfluo: ['b-sup', 'Supérfluo'], desperdicio: ['b-des', 'Desperdício'], meta: ['b-met', 'Meta'] };
+    tbody.innerHTML = filtered.map(t => {
+      const [bc, bl] = bMap[t.cls] || ['b-gray', t.cls];
+      const vc = t.type === 'Receita' ? 'val-pos' : (t.type === 'Investimento' ? 'val-inv' : 'val-neg');
+      const sign = t.type === 'Receita' ? '+' : '-';
+      const card = state.cards.find(c => c.id === t.cardId);
+      return `<tr>
+        <td>${fmtDateBR(t.date)}</td>
+        <td><strong>${esc(t.desc)}</strong><div style="font-size:0.74rem;color:var(--muted);">${esc(t.cat)} • ${esc(t.type)}</div></td>
+        <td>${esc(t.pay)}${card ? `<div style="font-size:0.73rem;color:var(--primary);">${esc(card.name)}</div>` : ''}</td>
+        <td><span class="badge ${bc}">${bl}</span></td>
+        <td>${t.instCur || 1}/${t.instTot || 1}</td>
+        <td class="text-right ${vc}">${sign} ${fmtBRL(t.val)}</td>
+        <td class="text-right" style="white-space:nowrap;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="openEditModal('${esc(t.id)}')">Editar</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteTransaction('${esc(t.id)}')">Excluir</button>
+        </td>
+      </tr>`;
+    }).join('');
+  };
+
+  function renderCreditAndRadar() {
+    const ym = getRefMonth();
+    document.getElementById('ccMonthLabel').textContent = fmtMonth(ym);
+
+    // Faturas por cartão
+    const ccWrap = document.getElementById('creditCardsListWrap');
+    let totalAllCards = 0;
+
+    if (!state.cards.length) {
+      ccWrap.innerHTML = `<div class="empty-state">Nenhum cartão cadastrado ainda. Cadastre ao lado com nome, fechamento e vencimento.</div>`;
+    } else {
+      ccWrap.innerHTML = state.cards.map(card => {
+        const cardTxs = state.transactions.filter(t =>
+          t.type === 'Despesa' && t.cardId === card.id && getTxInvoiceMonth(t) === ym
+        );
+        const invTotal = cardTxs.reduce((a, t) => a + Number(t.val || 0), 0);
+        totalAllCards += invTotal;
+
+        // Comprometido total futuro nesse cartão (para uso de limite)
+        const futureUsed = state.transactions
+          .filter(t => t.type === 'Despesa' && t.cardId === card.id && getTxInvoiceMonth(t) >= ym)
+          .reduce((a, t) => a + Number(t.val || 0), 0);
+
+        const limPct = card.limit > 0 ? Math.min(100, (futureUsed / card.limit) * 100) : 0;
+        const barCls = limPct >= 90 ? 'danger' : (limPct >= 70 ? 'warn' : '');
+
+        return `<div class="item-card">
+          <div class="item-header">
+            <div>
+              <strong style="font-size:0.95rem;">${esc(card.name)}</strong>
+              <span class="badge b-gray" style="margin-left:6px;">Fecha dia ${card.closingDay} • Vence dia ${card.dueDay}</span>
+              ${card.note ? `<div style="font-size:0.76rem;color:var(--muted);margin-top:2px;">${esc(card.note)}</div>` : ''}
+            </div>
+            <div class="text-right">
+              <strong class="val-neg" style="font-size:1rem;">${fmtBRL(invTotal)}</strong>
+              <div style="font-size:0.75rem;color:var(--muted);">${cardTxs.length} item(ns) na fatura ${fmtMonth(ym)}</div>
+            </div>
+          </div>
+          ${card.limit > 0 ? `
+            <div class="progress-wrap"><div class="progress-bar ${barCls}" style="width:${limPct}%;"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--muted);">
+              <span>Limite comprometido (atual + futuras): ${fmtBRL(futureUsed)} (${fmtPct(limPct)})</span>
+              <span>Limite: ${fmtBRL(card.limit)}</span>
+            </div>` : ''}
+          ${cardTxs.length ? `<div style="margin-top:8px;font-size:0.78rem;color:var(--text-soft);">
+            ${cardTxs.map(t => `<div style="display:flex;justify-content:space-between;padding:3px 0;border-top:1px solid var(--border);">
+              <span>${fmtDateBR(t.date)} — ${esc(t.desc)} (${t.instCur}/${t.instTot})</span><strong>${fmtBRL(t.val)}</strong>
+            </div>`).join('')}
+          </div>` : ''}
+          <div class="item-actions">
+            <button type="button" class="btn btn-outline btn-sm" onclick="editCreditCard('${esc(card.id)}')">Editar</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteCreditCard('${esc(card.id)}')">Excluir</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+    document.getElementById('ccTotalMonthBadge').textContent = `Total faturas: ${fmtBRL(totalAllCards)}`;
+
+    // Radar 12 meses
+    const limit = getEffectiveInstallmentLimit(ym);
+    const months = [];
+    for (let i = 0; i < 12; i++) {
+      const m = addMonthsToYM(ym, i);
+      const txs = state.transactions.filter(t =>
+        t.type === 'Despesa' &&
+        (t.cardId ? getTxInvoiceMonth(t) === m : t.date.startsWith(m)) &&
+        (Number(t.instTot || 1) > 1 || t.pay === 'Crédito parcelado')
+      );
+      months.push({ ym: m, total: txs.reduce((a, t) => a + Number(t.val || 0), 0), count: txs.length, txs });
+    }
+
+    const tot12 = months.reduce((a, m) => a + m.total, 0);
+    const peak = months.reduce((b, m) => m.total > b.total ? m : b, { ym: '', total: 0 });
+    const maxScale = Math.max(peak.total, limit * 1.15, 100);
+
+    document.getElementById('radarTotal12m').textContent = fmtBRL(tot12);
+    document.getElementById('radarPeakMonth').textContent = peak.total > 0 ? `${fmtMonth(peak.ym)} (${fmtBRL(peak.total)})` : 'Sem parcelas';
+    document.getElementById('radarLimitDisplay').textContent = limit > 0
+      ? `${fmtBRL(limit)}${state.config.installmentLimitMode === 'pct' ? ` (${fmtPct(state.config.installmentLimit)})` : ''}` : 'Não definido';
+
+    const rAlert = document.getElementById('radarAlertWrap');
+    if (limit > 0 && peak.total > limit) {
+      rAlert.innerHTML = `<div class="alert danger"><strong>Alerta de Teto:</strong> O pico (${fmtMonth(peak.ym)}) supera o teto saudável em <strong>${fmtBRL(peak.total - limit)}</strong>.</div>`;
+    } else if (limit > 0 && tot12 > 0) {
+      rAlert.innerHTML = `<div class="alert success">Todas as parcelas dos próximos 12 meses cabem no teto saudável de <strong>${fmtBRL(limit)}</strong>.</div>`;
+    } else rAlert.innerHTML = '';
+
+    const limLeft = limit > 0 ? Math.min(100, (limit / maxScale) * 100) : 0;
+    document.getElementById('radarBarsWrap').innerHTML = months.map(m => {
+      const w = Math.min(100, (m.total / maxScale) * 100);
+      const col = (limit > 0 && m.total > limit) ? 'var(--danger)' : (limit > 0 && m.total >= limit * 0.8 ? 'var(--warning)' : 'var(--primary)');
+      const tag = limit > 0 && m.total > 0
+        ? (m.total > limit ? `<span class="badge b-des">Acima</span>` : `<span class="badge b-nec">${fmtPct((m.total / limit) * 100)}</span>`) : '';
+      return `<div class="radar-row">
+        <div class="radar-label"><span>${fmtMonth(m.ym)} ${tag}</span><span>${fmtBRL(m.total)} <small style="color:var(--muted);">(${m.count} parc.)</small></span></div>
+        <div class="radar-track">
+          <div class="radar-fill" style="width:${w}%;background:${col};"></div>
+          ${limit > 0 ? `<div class="radar-limit-marker" style="left:${limLeft}%;" title="Teto: ${fmtBRL(limit)}"></div>` : ''}
+        </div>
+      </div>`;
+    }).join('');
+
+    const serMap = new Map();
+    months.forEach(m => m.txs.forEach(t => {
+      const key = t.seriesId || `${t.desc}|${t.instTot}`;
+      if (!serMap.has(key)) {
+        const c = state.cards.find(x => x.id === t.cardId);
+        serMap.set(key, { desc: t.desc, cat: t.cat, card: c ? c.name : '', count: 0, first: `${t.instCur}/${t.instTot}`, last: `${t.instCur}/${t.instTot}`, val: t.val, tot: 0 });
+      }
+      const s = serMap.get(key); s.count++; s.last = `${t.instCur}/${t.instTot}`; s.tot += Number(t.val || 0);
+    }));
+    const arr = [...serMap.values()].sort((a, b) => b.tot - a.tot);
+    document.getElementById('radarSeriesBody').innerHTML = arr.length
+      ? arr.map(s => `<tr>
+          <td><strong>${esc(s.desc)}</strong></td>
+          <td>${esc(s.cat)}${s.card ? ` • <span style="color:var(--primary);">${esc(s.card)}</span>` : ''}</td>
+          <td>${s.count}x</td><td>${esc(s.first)} → ${esc(s.last)}</td>
+          <td class="text-right">${fmtBRL(s.val)}</td><td class="text-right val-neg">${fmtBRL(s.tot)}</td>
+        </tr>`).join('')
+      : `<tr><td colspan="6"><div class="empty-state">Nenhuma parcela ativa nos próximos 12 meses.</div></td></tr>`;
+  }
+
+  function renderGoals() {
+    const split = getSplitInfo();
+    const totSaved = state.goals.reduce((a, g) => a + Number(g.saved || 0), 0);
+    document.getElementById('goalsTotalBadge').textContent = `Total guardado: ${fmtBRL(totSaved)}`;
+
+    const s1 = Number(state.config.ladderStep1 || 0);
+    const s2 = Number(state.config.ladderStep2 || 0);
+    const alerts = [];
+    state.goals.forEach(g => {
+      if (!g.dailyLiquidity) return;
+      const sv = Number(g.saved || 0);
+      if (s2 > 0 && sv >= s2) {
+        alerts.push(`<div class="alert warn"><strong>Escada de Rentabilidade (${fmtBRL(s2)}):</strong> <strong>${esc(g.name)}</strong> atingiu ${fmtBRL(sv)} em liquidez diária. Avalie migrar parte para ativos isentos (LCI/LCA) ou longo prazo (${g.months}m).</div>`);
+      } else if (s1 > 0 && sv >= s1 && g.months >= 12) {
+        alerts.push(`<div class="alert"><strong>Escada de Rentabilidade (${fmtBRL(s1)}):</strong> <strong>${esc(g.name)}</strong> passou de ${fmtBRL(s1)} (${fmtBRL(sv)}). Avalie degraus com maior retorno se o prazo permitir.</div>`);
+      }
+    });
+    document.getElementById('ladderAlertsWrap').innerHTML = alerts.join('');
+
+    const wrap = document.getElementById('goalsListWrap');
+    if (!state.goals.length) {
+      wrap.innerHTML = `<div class="empty-state">Nenhuma meta cadastrada. Use o formulário ao lado para carimbar seus objetivos.</div>`;
+      return;
+    }
+
+    wrap.innerHTML = state.goals.map(g => {
+      const target = Math.max(0.01, Number(g.target || 0));
+      const saved = Math.max(0, Number(g.saved || 0));
+      const pct = Math.min(100, (saved / target) * 100);
+      const rem = Math.max(0, target - saved);
+      const mon = rem / Math.max(1, Number(g.months || 1));
+      const coupleHtml = g.shared && split.isCouple ? `
+        <div style="margin-top:8px;padding:8px 10px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:0.78rem;">
+          <strong>Compartilhada (${fmtPct(split.p1Pct)} / ${fmtPct(split.p2Pct)}):</strong>
+          ${esc(split.p1Name)}: ${fmtBRL(target * split.p1Pct / 100)} (${fmtBRL(mon * split.p1Pct / 100)}/mês) •
+          ${esc(split.p2Name)}: ${fmtBRL(target * split.p2Pct / 100)} (${fmtBRL(mon * split.p2Pct / 100)}/mês)
+        </div>` : '';
+      return `<div class="item-card">
+        <div class="item-header">
+          <div>
+            <strong style="font-size:0.95rem;">${esc(g.name)}</strong>
+            ${g.shared ? `<span class="badge b-met" style="margin-left:5px;">Compartilhada</span>` : ''}
+            ${g.dailyLiquidity ? `<span class="badge b-gray" style="margin-left:4px;">Liquidez Diária</span>` : ''}
+            <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">${esc(g.asset)} • Prazo: ${g.months}m</div>
+          </div>
+          <div class="text-right">
+            <strong>${fmtBRL(saved)} / ${fmtBRL(target)}</strong>
+            <div style="font-size:0.77rem;color:var(--primary);font-weight:700;">${fmtPct(pct)}</div>
+          </div>
+        </div>
+        <div class="progress-wrap"><div class="progress-bar ${pct >= 100 ? 'success' : ''}" style="width:${pct}%;"></div></div>
+        <div style="font-size:0.78rem;color:var(--text-soft);">Falta: <strong>${fmtBRL(rem)}</strong> • Aporte linear: <strong>${fmtBRL(mon)}/mês</strong></div>
+        ${g.note ? `<div style="font-size:0.77rem;color:var(--muted);margin-top:4px;"><em>${esc(g.note)}</em></div>` : ''}
+        ${coupleHtml}
+        <div class="item-actions">
+          <button type="button" class="btn btn-primary btn-sm" onclick="openDepositModal('${esc(g.id)}')">+ Aportar</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="editGoal('${esc(g.id)}')">Editar</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteGoal('${esc(g.id)}')">Excluir</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function renderPatrimonio() {
+    const total = state.accounts.reduce((a, x) => a + Number(x.balance || 0), 0);
+    const liq = state.accounts.filter(x => x.liquidity !== 'prazo').reduce((a, x) => a + Number(x.balance || 0), 0);
+    const lng = total - liq;
+    const emgVal = state.accounts.filter(x => x.isEmergency).reduce((a, x) => a + Number(x.balance || 0), 0);
+
+    document.getElementById('patTotalVal').textContent = fmtBRL(total);
+    document.getElementById('patLiquidVal').textContent = fmtBRL(liq);
+    document.getElementById('patLongVal').textContent = fmtBRL(lng);
+
+    const essCost = Number(state.config.essentialCost || 0);
+    const tgtM = Number(state.config.emergencyTargetMonths || 6);
+    document.getElementById('cfgEssentialCost').value = essCost || '';
+    document.getElementById('cfgEmergencyTargetMonths').value = tgtM;
+
+    const covMonths = essCost > 0 ? emgVal / essCost : 0;
+    document.getElementById('patEmergencyMonths').textContent = essCost > 0 ? `${covMonths.toFixed(1)} meses` : 'Defina custo';
+
+    const emgWrap = document.getElementById('emergencyProgressWrap');
+    if (essCost > 0) {
+      const targetVal = essCost * tgtM;
+      const pct = Math.min(100, (emgVal / targetVal) * 100);
+      emgWrap.innerHTML = `
+        <div style="display:flex;justify-content:space-between;font-size:0.81rem;font-weight:600;">
+          <span>Reserva marcada: ${fmtBRL(emgVal)}</span>
+          <span>Alvo (${tgtM}m): ${fmtBRL(targetVal)} (${fmtPct(pct)})</span>
+        </div>
+        <div class="progress-wrap"><div class="progress-bar ${pct >= 100 ? 'success' : (pct < 40 ? 'warn' : '')}" style="width:${pct}%;"></div></div>`;
+    } else {
+      emgWrap.innerHTML = `<div class="alert">Informe seu custo mensal essencial acima e marque as contas da sua Reserva de Emergência.</div>`;
+    }
+
+    // Breakdown por Instituição e Classe
+    const instMap = {}, clsMap = {};
+    state.accounts.forEach(a => {
+      instMap[a.institution] = (instMap[a.institution] || 0) + Number(a.balance || 0);
+      clsMap[a.assetClass] = (clsMap[a.assetClass] || 0) + Number(a.balance || 0);
+    });
+    const bWrap = document.getElementById('patBreakdownWrap');
+    if (!state.accounts.length) {
+      bWrap.innerHTML = `<div class="empty-state">Cadastre suas contas, caixinhas e aplicações para ver a distribuição patrimonial.</div>`;
+    } else {
+      const renderBars = (title, map) => `
+        <h3 style="margin-top:10px;">${title}</h3>
+        ${Object.entries(map).sort((a, b) => b[1] - a[1]).map(([k, v]) => {
+          const p = total > 0 ? (v / total) * 100 : 0;
+          return `<div class="radar-row">
+            <div class="radar-label"><span>${esc(k)}</span><span>${fmtBRL(v)} (${fmtPct(p)})</span></div>
+            <div class="radar-track"><div class="radar-fill" style="width:${Math.max(0, Math.min(100, p))}%;background:var(--primary);"></div></div>
+          </div>`;
+        }).join('')}`;
+      bWrap.innerHTML = renderBars('Por Instituição', instMap) + `<hr class="sep" />` + renderBars('Por Classe de Ativo', clsMap);
+    }
+
+    // Lista de contas
+    const listW = document.getElementById('accountsListWrap');
+    if (!state.accounts.length) {
+      listW.innerHTML = `<div class="empty-state">Nenhuma conta cadastrada.</div>`;
+    } else {
+      listW.innerHTML = state.accounts.map(a => `<div class="item-card">
+        <div class="item-header">
+          <div>
+            <strong>${esc(a.name)}</strong>
+            <span class="badge b-gray" style="margin-left:5px;">${esc(a.institution)}</span>
+            ${a.isEmergency ? `<span class="badge b-nec" style="margin-left:4px;">Emergência</span>` : ''}
+            <div style="font-size:0.77rem;color:var(--muted);margin-top:2px;">${esc(a.assetClass)} • ${a.liquidity === 'prazo' ? 'Médio/Longo Prazo' : 'Liquidez Diária'}</div>
+          </div>
+          <strong class="val-pos" style="font-size:1rem;">${fmtBRL(a.balance)}</strong>
+        </div>
+        ${a.note ? `<div style="font-size:0.77rem;color:var(--text-soft);margin-top:4px;"><em>${esc(a.note)}</em></div>` : ''}
+        <div class="item-actions">
+          <button type="button" class="btn btn-outline btn-sm" onclick="editAccount('${esc(a.id)}')">Editar / Atualizar Saldo</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteAccount('${esc(a.id)}')">Excluir</button>
+        </div>
+      </div>`).join('');
+    }
+  }
+
+  window.renderSplitCalculator = function() {
+    const split = getSplitInfo();
+    const val = Number(parseFloat(document.getElementById('splitCalcAmount').value) || 0);
+    document.getElementById('thSplitP1').textContent = `${split.p1Name} (${fmtPct(split.p1Pct)})`;
+    document.getElementById('thSplitP2').textContent = split.isCouple ? `${split.p2Name} (${fmtPct(split.p2Pct)})` : '—';
+
+    const sumEl = document.getElementById('splitSummaryText');
+    const resEl = document.getElementById('splitCalcResult');
+    if (!split.isCouple) {
+      sumEl.textContent = 'Modo Individual ativo (100%). Ative o Modo Casal na aba 6 para dividir proporcionalmente.';
+      resEl.innerHTML = `<div class="alert">100% (${fmtBRL(val)}) atribuído a <strong>${esc(split.p1Name)}</strong>.</div>`;
+    } else {
+      sumEl.textContent = `Proporção ativa: ${split.p1Name} (${fmtPct(split.p1Pct)}) / ${split.p2Name} (${fmtPct(split.p2Pct)}).`;
+      resEl.innerHTML = `<div class="form-row">
+        <div class="stat-mini"><span>${esc(split.p1Name)} (${fmtPct(split.p1Pct)})</span><strong>${fmtBRL(val * split.p1Pct / 100)}</strong></div>
+        <div class="stat-mini"><span>${esc(split.p2Name)} (${fmtPct(split.p2Pct)})</span><strong>${fmtBRL(val * split.p2Pct / 100)}</strong></div>
+      </div>`;
+    }
+
+    const shared = state.goals.filter(g => g.shared);
+    document.getElementById('sharedGoalsTableBody').innerHTML = shared.length
+      ? shared.map(g => `<tr>
+          <td><strong>${esc(g.name)}</strong><div style="font-size:0.73rem;color:var(--muted);">Prazo: ${g.months}m</div></td>
+          <td class="text-right">${fmtBRL(g.target)}</td>
+          <td class="text-right"><strong>${fmtBRL(g.target * split.p1Pct / 100)}</strong></td>
+          <td class="text-right">${split.isCouple ? `<strong>${fmtBRL(g.target * split.p2Pct / 100)}</strong>` : '—'}</td>
+        </tr>`).join('')
+      : `<tr><td colspan="4"><div class="empty-state">Nenhuma meta marcada como compartilhada.</div></td></tr>`;
+  };
+
+  function renderIdeas() {
+    const wrap = document.getElementById('ideasListWrap');
+    if (!state.ideas.length) {
+      wrap.innerHTML = `<div class="empty-state">Nenhuma anotação no caderno ainda. Registre ideias, aprendizados ou futuras melhorias do app.</div>`;
+      return;
+    }
+    wrap.innerHTML = state.ideas.map(it => `<div class="item-card" style="${it.done ? 'opacity:0.6;' : ''}">
+      <div class="item-header">
+        <div>
+          <label class="checkbox-row" style="margin:0;">
+            <input type="checkbox" ${it.done ? 'checked' : ''} onchange="toggleIdeaDone('${esc(it.id)}')" />
+            <strong style="${it.done ? 'text-decoration:line-through;' : ''}">${esc(it.title)}</strong>
+          </label>
+          <span class="badge b-pur" style="margin-top:4px;">${esc(it.tag)}</span>
+          <span style="font-size:0.73rem;color:var(--muted);margin-left:6px;">${fmtDateBR(it.date)}</span>
+        </div>
+      </div>
+      ${it.text ? `<p style="font-size:0.81rem;color:var(--text-soft);margin-top:6px;">${esc(it.text)}</p>` : ''}
+      <div class="item-actions">
+        <button type="button" class="btn btn-outline btn-sm" onclick="ideaToGoal('${esc(it.id)}')">→ Virar Meta</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="ideaToTx('${esc(it.id)}')">→ Virar Lançamento</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="deleteIdea('${esc(it.id)}')">Excluir</button>
+      </div>
+    </div>`).join('');
+  }
+
+  function renderConfig() {
+    const c = state.config;
+    const ym = getRefMonth();
+    document.getElementById('cfgBaseIncome').value = c.baseIncome || '';
+    document.getElementById('cfgMonthLabel').textContent = fmtMonth(ym);
+    const ov = c.monthlyIncomeOverrides[ym];
+    document.getElementById('cfgMonthIncomeOverride').value = ov !== undefined ? ov : '';
+    document.getElementById('cfgSavingsPct').value = c.savingsPct || '';
+    document.getElementById('cfgLimitMode').value = c.installmentLimitMode || 'fixed';
+    document.getElementById('cfgLimitLabel').textContent = c.installmentLimitMode === 'pct'
+      ? 'Teto Saudável de Parcelas (% da Receita Base)' : 'Teto Saudável de Parcelas (R$)';
+    document.getElementById('cfgInstallmentLimit').value = c.installmentLimit || '';
+    document.getElementById('cfgLadderStep1').value = c.ladderStep1 || '';
+    document.getElementById('cfgLadderStep2').value = c.ladderStep2 || '';
+
+    const activeInc = getActiveBaseIncome(ym);
+    const saveV = activeInc * (Number(c.savingsPct || 0) / 100);
+    const capV = Math.max(0, activeInc - saveV);
+    document.getElementById('cfgSavingsCalcPreview').innerHTML =
+      `<strong>${fmtMonth(ym)}:</strong> Base ${fmtBRL(activeInc)} → Aporte sugerido <strong>${fmtBRL(saveV)}</strong> • Teto despesas <strong>${fmtBRL(capV)}</strong> • Teto parcelas <strong>${fmtBRL(getEffectiveInstallmentLimit(ym))}</strong>.`;
+
+    document.getElementById('cfgMode').value = c.mode;
+    document.getElementById('cfgP1Name').value = c.person1Name || '';
+    document.getElementById('cfgP1Income').value = c.person1Income || '';
+    document.getElementById('cfgP2Name').value = c.person2Name || '';
+    document.getElementById('cfgP2Income').value = c.person2Income || '';
+    document.getElementById('cfgManualSplit').checked = !!c.manualSplit;
+    document.getElementById('cfgP1PctManual').value = c.person1PctManual;
+    document.getElementById('cfgP2PctManual').value = Number((100 - Number(c.person1PctManual || 0)).toFixed(1));
+    document.getElementById('coupleFieldsWrap').style.display = c.mode === 'casal' ? 'block' : 'none';
+    document.getElementById('manualSplitWrap').style.display = c.manualSplit ? 'grid' : 'none';
+
+    const sp = getSplitInfo();
+    document.getElementById('cfgSplitResultPreview').innerHTML =
+      `<strong>Proporção:</strong> ${esc(sp.p1Name)} = <strong>${fmtPct(sp.p1Pct)}</strong> • ${esc(sp.p2Name)} = <strong>${fmtPct(sp.p2Pct)}</strong>`;
+
+    renderConfigSlices();
+    document.getElementById('cfgCategoriesList').innerHTML = c.categories.map((cat, idx) =>
+      `<span class="pill">${esc(cat)}<button type="button" onclick="removeCategory(${idx})">&times;</button></span>`
+    ).join('');
+  }
+
+  function renderConfigSlices() {
+    const w = document.getElementById('cfgSlicesList');
+    w.innerHTML = state.config.slices.map((s, idx) => `<div class="slice-item">
+      <input type="text" value="${esc(s.name)}" placeholder="Destino" oninput="updateSlice(${idx}, 'name', this.value)" />
+      <select onchange="updateSlice(${idx}, 'goalId', this.value)">
+        <option value="">Sem vínculo com meta</option>
+        ${state.goals.map(g => `<option value="${esc(g.id)}" ${s.goalId === g.id ? 'selected' : ''}>Meta: ${esc(g.name)}</option>`).join('')}
+      </select>
+      <input type="number" step="0.1" min="0" max="100" value="${s.pct}" placeholder="%" oninput="updateSlice(${idx}, 'pct', this.value)" />
+      <button type="button" class="btn btn-danger btn-sm" onclick="removeSlice(${idx})">Remover</button>
+    </div>`).join('');
+    updateSlicesSumAlert();
+  }
+
+  function renderAll() {
+    populateSelects();
+    renderHeader();
+    window.renderTransactions();
+    renderCreditAndRadar();
+    renderGoals();
+    window.renderSlicerPreview();
+    renderPatrimonio();
+    window.renderSplitCalculator();
+    renderIdeas();
+    renderConfig();
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    applyTheme();
+    const ref = document.getElementById('refMonth');
+    ref.value = getCurrentMonthISO();
+    ref.addEventListener('change', () => { syncDateInputs(); renderAll(); });
+    const simTot = document.getElementById('simTotalCredit');
+    simTot.addEventListener('input', () => { simTot.dataset.edited = '1'; });
+    syncDateInputs();
+    window.setTxType('Despesa');
+    renderAll();
+  });
+})();
+</script>
+</body>
+</html>
